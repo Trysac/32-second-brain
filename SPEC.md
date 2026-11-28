@@ -6,8 +6,8 @@
 
 ## Out of Scope
 - Live WhatsApp, Gmail, Sheets or ERP connections; authentication; mobile apps; other Mycelium areas.
-- Voice-note transcription. (`.xlsx` input moved in scope: T9 done.)
-- Real sends: every "send" is a draft that the user copies.
+- Live Sheets sync (v2 reads a shared link once per upload); phone install, multiple chats, share target (v3 list in `docs/v3-backlog.md`).
+- Sends without the user: Bolete never sends; v2 opens a prefilled `wa.me` link the user sends from WhatsApp.
 
 ## Architecture (ADR-002, supersedes ADR-001)
 - `engine/`: a pure TypeScript core (no React, no network, no DOM), tested with Vitest in this repo. Hexagonal: domain + `LlmPort`.
@@ -57,6 +57,18 @@
   - L4 use case 2: client rules with speaker quote, date, re-confirm.
   - L5 use case 3: operations Home of exceptions inside Celia's Home.
   - L6 Mycelium brand theme: tokens and fonts from research 06 (Inter Tight / Inter / JetBrains Mono fallbacks), teal only at the contradiction moment, copy with no exclamation marks or em dashes.
+
+## v2 (2026-11-28; app repo, each test first)
+- R13 GIVEN pasted tab- or comma-separated text WHEN read THEN it SHALL go through `parseSheetCsv`; GIVEN a `docs.google.com/spreadsheets` link THEN a server fn SHALL fetch only that host's `/export?format=csv` (10 s, 5 MB) and say in Spanish when the sheet is not shared by link.
+- R14 GIVEN a text message with a promise ("te aviso", "les cuento", "reviso", "confirmo", "lo veo") WHEN its author sends no later text message THEN `findOpenPromises` SHALL list it with its chat line, `supuesto`, and a nudge draft, outside the 3-item limit.
+- R15 GIVEN a `precio` column WHEN an item is shown THEN the UI SHALL show money at risk in S/ (stock_short: (pedido − stock) × precio; qty_mismatch: |chat − planilla| × precio; date_conflict: pedido × precio) and a total; with no price it SHALL show nothing.
+- R16 GIVEN an approved draft WHEN shown THEN the UI SHALL offer "Abrir en WhatsApp" (`https://wa.me/?text=`, or `wa.me/<digits>` when the row has a phone).
+- R17 GIVEN a .zip with voice notes (.opus) or photos (.jpg/.png) named in chat lines WHEN the user opts in ("se envían a Gemini") THEN a server fn SHALL transcribe or read each (≤8 files, ≤4 MB each) with prompt `media-v1`, replace that message text, mark it `via: audio|image`, and cite it as "Audio/Foto de X (transcrito)"; failures leave the message as media.
+- R18 GIVEN a previous run's ledger WHEN a new run ends THEN the UI SHALL show new, still open and resolved items, keyed by kind + sku + client.
+- R19 GIVEN a question WHEN asked THEN the app SHALL send only locally retrieved lines and rows (≤30 messages, ≤20 rows) with prompt `ask-v1`, keep only citations that were sent, and with none answer "No lo encuentro en tus archivos."
+- Every new prompt is a versioned file (id + SHA-256) and every call logs model, tokens and latency.
+- [ ] T10 (R13) paste + Sheets link · [ ] T11 (R14) open promises · [ ] T12 (R15) money at risk · [ ] T13 (R16) WhatsApp link
+- [ ] T14 (R17) media from zip + seed demo zip (fictional TTS audio, drawn order photo) · [ ] T15 (R18) compare · [ ] T16 (R19) Ask Bolete
 
 ## Open questions (≤5, closed)
 - Runtime LLM: Gemini Flash via `GEMINI_API_KEY` from env (free tier). Hosting (Cloudflare Pages or other) and whether to also mirror the UI in Lovable: Miguel decides at the end.
