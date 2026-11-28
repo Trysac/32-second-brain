@@ -1,6 +1,5 @@
 # STATE (2026-11-28)
-- Branch `build/bolete`. Phase 4 Close. T0-T8 and L1-L6 done; T9 skipped (optional).
-- `just verify` green (engine 40 tests, app 20 tests, build). Code review PASS (base `main...HEAD`).
-- Docs review of 91ecf7c..c0e7634 (base 401b8ec) requested by the portfolio manager: see final report.
-- Nothing pushed, no deploy, no live Gemini call.
-- Pending for Miguel: see final report decisions.
+- V4 closed in the app repo (`main`, T26-T38 + fix 523a95c). Spec v4 R29-R41, ADR-003.
+- Checks: vitest 162/162, tsc clean, eslint 0 errors (6 warnings), build OK. diff-reviewer PASS on 3f81cf8..HEAD; its Medium (late SW registration) fixed in 523a95c.
+- Pending: verify V4 on the Lovable preview; deferred manual checks (downloads, alias save, Sheets re-read, mic); real-phone share target (Miguel); hide the Lovable badge (Miguel); publish only with Miguel's go-ahead.
+- No live Gemini spend in V4; `eval:record` not run.

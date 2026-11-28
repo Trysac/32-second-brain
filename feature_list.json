@@ -8,5 +8,19 @@
   {"id": "T6", "title": "Seed ledger", "verification_cmd": "just test (engine seed)", "passes": true},
   {"id": "T7", "title": "Prompt file", "verification_cmd": "just test (engine prompt)", "passes": true},
   {"id": "T8", "title": "READMEs", "verification_cmd": "just verify", "passes": true},
-  {"id": "L1-L6", "title": "UI, classify function, theme", "verification_cmd": "just verify", "passes": true}
+  {"id": "L1-L6", "title": "UI, classify function, theme", "verification_cmd": "just verify", "passes": true},
+  {"id": "T9-T25", "title": "V2-V3: xlsx, paste/Sheets, promises, S/ at risk, media, compare, ask, exports, aliases, contradiction-v2, several chats", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T26", "title": "Oversold SKUs", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T27", "title": "Overdue deliveries", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T28", "title": "Daily WhatsApp digest", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T29", "title": "Eval set + baseline (cassettes)", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T30", "title": "Clients view", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T31", "title": "Review history", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T32", "title": "Restock suggestion", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T33", "title": "xlsx worksheet pick", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T34", "title": "Delete my data", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T35", "title": "Responsive + keyboard", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T36", "title": "PWA", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T37", "title": "Share target (phone check pending)", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
+  {"id": "T38", "title": "Design pass ADR-003", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true}
 ]

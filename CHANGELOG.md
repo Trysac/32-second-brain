@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 (2026-11-28)
+- Oversold SKUs and overdue deliveries, deterministic, outside the 3-item limit (R29, R30).
+- Daily WhatsApp digest, shown before opening `wa.me` (R31). Eval set with precision/recall per prompt version over cassettes, baseline gate, capped live re-record script (R32).
+- Clients view and review history with S/ at risk trend (R33, R34). Restock suggestion drafts (R35). Worksheet pick for multi-sheet xlsx (R36). Delete my data (R37).
+- Responsive layout, keyboard access, skip link (R38). Installable PWA with offline sample data, only outside iframes (R39). Android share target (R40, phone check pending).
+- Design and wording pass per ADR-003 (R41).
+
+## 0.2.0-0.3.0 (2026-11-28)
+- xlsx, pasted table and shared Sheets link; open promises, S/ at risk, WhatsApp link for approved drafts; voice notes and photos from the chat zip; compare with the previous upload; ask Bolete with citations; corrected sheet, reminders, dismiss with undo, cost; client nicknames; price and address mismatches (`contradiction-v2`); several chats per review (T9-T25).
+
 ## 0.1.0 (2026-11-28)
 - Engine: WhatsApp parser, stock CSV parser, candidate pairing, prompt hash, run record, `detectContradictions` with seeded fallback.
 - Seed: fictional Distribuidora Andina chat, stock sheet and ledger. Prompt `contradiction-v1`.
