@@ -6,7 +6,7 @@
 
 ## Out of Scope
 - Live WhatsApp, Gmail, Sheets or ERP connections; authentication; mobile apps; other Mycelium areas.
-- Live Sheets sync (v2 reads a shared link once per upload); phone install, multiple chats, share target (v3 list in `docs/v3-backlog.md`).
+- Live Sheets sync (a shared link is read per upload or on "Volver a leer"); share target on iOS (Safari has none); PDF report; more than 8 media files per review.
 - Sends without the user: Bolete never sends; v2 opens a prefilled `wa.me` link the user sends from WhatsApp.
 
 ## Architecture (ADR-002, supersedes ADR-001)
@@ -83,6 +83,25 @@
 - [x] T17 (R20) corrected sheet · [x] T18 (R21) .ics · [x] T19 (R22) dismiss + undo · [x] T20 (R23) transcripts listed
 - [x] T21 (R24) cost and time · [x] T22 (R25) re-read Sheets link · [x] T23 (R26) client aliases
 - [x] T24 (R27) price and address kinds · [x] T25 (R28) several chats per review
+
+## v4 (2026-11-28; app repo, each test first; every High and Medium item, plus the design pass of ADR-003)
+- Held items: already shown by "Guardé N contradicciones más" (app `radiografia.tsx`); no new work.
+- R29 GIVEN rows that share a SKU WHEN the summed `pedido` exceeds that SKU's `stock` THEN `findOversold` SHALL list sku, demand, stock, shortfall and every row cited, plus S/ at risk (shortfall × precio) when priced; deterministic, no LLM call, outside the 3-item limit.
+- R30 GIVEN a row whose `fecha_entrega` is before today (clock injected) WHEN no later text message naming its client or SKU says "entregado|llegó|recibido|ya está" THEN `findOverdue` SHALL list it citing the row and its last chat mention, as `supuesto`.
+- R31 GIVEN a review WHEN "Resumen del día por WhatsApp" THEN the app SHALL build a plain text (≤1,000 chars) with up to 3 items and their citations, open promises, overdue and oversold counts and S/ at risk, show it before sending, and open `wa.me/?text=`; Bolete never sends.
+- R32 GIVEN `evals/cases/*.json` (fictional chat + sheet + expected `kind`+`messageId`+`rowNo`) WHEN the eval test runs THEN `scoreEval` SHALL report precision and recall per case and per prompt version from recorded cassettes, and fail below the committed baseline; a held-out split is never used to tune; live re-recording only through an explicit script with a USD cap.
+- R33 GIVEN a review WHEN `/clientes` opens THEN each sheet client SHALL show its rows, items, promises, overdue rows and S/ at risk, sorted by S/ at risk; a client links to the items filtered to it.
+- R34 GIVEN finished reviews WHEN `/historial` opens THEN the app SHALL list each persisted review (≤30: date, items, S/ at risk, source) newest first with a trend line of S/ at risk.
+- R35 GIVEN a stock_short or oversold item WHEN shown THEN it SHALL suggest "Reponer N de <producto>" with N = shortfall, citing the row, as a gris draft that changes nothing.
+- R36 GIVEN an .xlsx with several worksheets WHEN read THEN the app SHALL list them, preselect the first one with the required columns, and reparse on change.
+- R37 GIVEN stored data WHEN "Borrar mis datos" is confirmed THEN the app SHALL remove every Bolete localStorage key and in-memory state and return to onboarding; there is nothing on a server to delete.
+- R38 GIVEN any screen at 360 px wide THEN nothing SHALL scroll sideways; every action SHALL be reachable by keyboard with a visible focus ring, an accessible name and a skip link.
+- R39 GIVEN a production build outside an iframe THEN a web manifest, icons and a service worker SHALL make the app installable and play "Usar datos de ejemplo" offline; the Lovable preview never registers it.
+- R40 GIVEN the installed app on Android WHEN a chat .txt or .zip is shared to Bolete THEN the manifest `share_target` SHALL open onboarding with that file loaded; real-phone check is Miguel's.
+- R41 GIVEN any screen THEN it SHALL follow ADR-003 (one primary action per screen, money and citations first, plain Spanish for an ops lead, brand tokens); every string change is listed in the build log.
+- [ ] T26 (R29) oversold · [ ] T27 (R30) overdue · [ ] T28 (R31) daily digest · [ ] T29 (R32) eval set + baseline
+- [ ] T30 (R33) clients · [ ] T31 (R34) history · [ ] T32 (R35) restock · [ ] T33 (R36) worksheet pick · [ ] T34 (R37) delete data
+- [ ] T35 (R38) responsive + keyboard · [ ] T36 (R39) PWA · [ ] T37 (R40) share target · [ ] T38 (R41) design pass
 
 ## Open questions (≤5, closed)
 - Runtime LLM: Gemini Flash via `GEMINI_API_KEY` from env (free tier). Hosting (Cloudflare Pages or other) and whether to also mirror the UI in Lovable: Miguel decides at the end.
