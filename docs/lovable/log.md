@@ -68,6 +68,7 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 
 - T9 `.xlsx` (app ea044c6): own zip reader plus sheet XML reader (`src/lib/xlsx.ts`), no SheetJS. First worksheet via workbook rels, shared and inline strings, empty rows kept as blank CSV lines so row numbers match the spreadsheet, date serials in `fecha`/`date` columns turned into ISO dates. Output goes through the same `parseSheetCsv`. 5 tests with zips built in the test (stored and deflated entries).
 - Voice answers for Myko (app cd3a4bb): mic button next to "Tu respuesta" using the browser's SpeechRecognition (es-419), hidden when unsupported. The UI says the browser may send audio to its dictation service; Bolete stores nothing. Local preview: with a stubbed recognizer the text fills the box; the real mic is blocked in the browser pane and shows "No tengo permiso para usar el micrófono." Real capture not verified.
+- Live run on the local dev server with the seed stock sheet saved as a deflated `.xlsx` (shared strings, numeric cells, date serials) plus the seed chat: "Leí 16 productos, 7 con pedido de cliente" (same as the CSV); source `live`, gemini-3.8-flash, 5.4 s, 15 messages, 16 rows, 12 pairs; same 3 contradictions (chat 11/row 2, chat 15/row 4, chat 13/row 3 with date `2026-11-30` read from a serial).
 - Construye en Público: 3 post drafts in `docs/build-in-public.md`. Miguel publishes.
 - Checks: vitest 37/37, tsc OK, eslint 0 errors.
 
