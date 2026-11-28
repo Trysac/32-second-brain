@@ -127,11 +127,12 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 
 ## V5 guided demo tour (2026-11-28, synced 6c1549e)
 - T39/R42, test-first (`src/test/tour.test.tsx`, RED then GREEN). New `src/lib/tour.ts` (6 steps), `src/components/Tour.tsx` (`TourPanel`, `TourStartButton`), transient `tourStep` in `app-state.ts` (reset on read, never saved).
-- Strings: "Ver demo de 1 minuto", "Paso n de 6", "Anterior", "Siguiente", "Salir", "Subir mis archivos"; step titles "Lo que te puede costar hoy", "Cada contradicción trae su prueba", "Bolete redacta, tú decides", "Tu mañana en una pantalla", "Lo que sabe el equipo queda escrito", "Tus archivos, tu memoria" (about 130 words in all).
+- Strings: "Ver demo de 1 minuto", "Paso n de 6", "Anterior", "Siguiente", "Salir", "Subir mis archivos"; step titles "Lo que te puede costar hoy", "Cada contradicción trae su prueba", "Bolete redacta, tú decides", "Tu mañana en una pantalla", "Lo que sabe el equipo queda escrito", "Tus archivos, tu memoria" (152 words in all, counted from `src/lib/tour.ts`; cap 170).
 - Local checks: vitest 167/167, tsc clean, eslint 0 errors (6 pre-existing warnings), vite build OK. diff-reviewer PASS; its note: starting the tour replaces loaded files with the sample without a warning (as R42 asks).
 - Preview walk: steps 1-6 on /radiografia, /radiografia, /pedidos, /inicio, /reglas, /fuentes; "Subir mis archivos" lands on /onboarding with the panel gone. At 375 px (same-origin iframe) the panel is a full-width bottom sheet, 204 px tall, scrollWidth 358, no sideways scroll.
 - Sync lag: the preview kept the old build for several minutes after the push, until the editor was reloaded. Unregistering the service worker did not help; the server HTML itself was old. Rule: if the preview looks stale, reload the editor and look for the new "Pushed from GitHub" card before debugging.
 - Not checked: Esc on the preview (covered by the test only).
+- Custody note: the RED test was confirmed failing locally (`@/lib/tour` missing) but committed together with the code in 6c1549e, not as a separate RED commit. diff-reviewer PASS on the working tree equal to 9d10df4..6c1549e and on 00f1df7..3ff704e. Next tasks: RED commit, then `.claude/.tdd-green`, then GREEN.
 
 ## Open
 - Not published; hosting undecided.
