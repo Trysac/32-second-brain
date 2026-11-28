@@ -40,7 +40,7 @@
 
 ## Task plan (atomic, test first)
 - [ ] T0 Scaffold `engine/` (TS strict, Vitest, zod), `seed/`, `prompts/`, `scripts/sync-engine.mjs` — verify: `cd engine && npm test`
-- [ ] T1 (R1, R2) `parseChatExport` with fixtures for Android and iOS es-locale exports (multi-line, media, system, deleted; strip U+200E/U+200F/U+202F; `a. m.`/`p. m.`; day-first; skip the encryption line). Media and system strings are regex lists, not fixed text; iOS fixtures stay provisional until one real Spanish export is sampled (`docs/research/06-export-format-and-brand.md`) — verify: `npm test -- chat`
+- [ ] T1 (R1, R2) `parseChatExport` with fixtures for Android and iOS es-locale exports (multi-line, media, system, deleted; strip U+200E/U+200F/U+202F; `a. m.`/`p. m.`; day-first; skip the encryption line). Media and system strings are regex lists, not fixed text; the Android fixture follows the real sample in research 06 (`d/M/yyyy, HH:mm - Autor: texto`, `<Multimedia omitido>`, `<Se editó este mensaje.>`, author-less system lines); iOS and 12h fixtures stay provisional. Fixtures are fictional; never commit a real export — verify: `npm test -- chat`
 - [ ] T2 (R3, R4) `parseSheetCsv` with header aliases, `;`/`,`, quoted fields — verify: `npm test -- sheet`
 - [ ] T3 (R5) `findCandidates` with normalisation (lowercase, accents, plurals `caja/cajas`) — verify: `npm test -- candidates`
 - [ ] T4 (R6, R7, R8, R9) `detectContradictions` with a fake `LlmPort` and recorded cassettes in `engine/test/cassettes/` (valid, invalid JSON, wrong citation, timeout, 402) — verify: `npm test -- detect`

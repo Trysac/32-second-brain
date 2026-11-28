@@ -27,6 +27,18 @@ Checked 2026-11-28. Purpose: feed the parser spec (Check 1) and the Lovable them
 - Media: `<attached: ...>` verified (unpkg). `<Multimedia omitido>`, `audio omitido`, `imagen omitida`, deleted-message text: UNVERIFIED (from brief, not in any source read).
 - Export contents: official help (Spanish, verified) offers "Sin archivos" / "Incluir archivos". Zip file names (`_chat.txt` iOS, `Chat de WhatsApp con X.txt` Android): UNVERIFIED from official text.
 
+### Real sample (2026-11-28)
+
+One real Android export in Spanish, "Sin archivos", a 1:1 chat of 177 lines, read by a script that printed only masked shapes. No content from it is kept in this repo.
+- Zip holds one file, `Chat de WhatsApp con <Contact>.txt` (verified for Android).
+- Header: `d/M/yyyy, HH:mm - <Author>: <text>`. Day-first (day values 13–31 seen), month not zero-padded, 4-digit year, 24h clock, ` - ` separator, no seconds, no brackets.
+- 25 continuation lines with no header (multi-line messages).
+- Media placeholder: `<Multimedia omitido>` (verified).
+- Edited message: the body ends with `<Se editó este mensaje.>` (verified).
+- Encryption notice: a header line with no `Author:` part that starts "Los mensajes y las llamadas están cifrados de extremo a extremo" (verified; appears more than once).
+- Other system lines have no `Author:` part; one starts with U+200E. U+202F and U+200D appear inside message bodies (emoji, spacing), not in headers.
+- Still UNVERIFIED: iOS format, 12h Android, deleted-message text, group events.
+
 ## Check 2. Mycelium brand
 
 Sources: https://mycelium-ai.co/press, https://mycelium-ai.co/, https://mycelium-ai.co/about (text only). Not read by rule: CSS token file `/press/brand/color/mycelium-colors.css` (exact values; a download). Values below are page text, not CSS.
