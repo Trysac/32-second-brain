@@ -3,3 +3,4 @@ export * from "./chat";
 export * from "./sheet";
 export * from "./candidates";
 export * from "./run";
+export * from "./schema";
