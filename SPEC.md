@@ -32,7 +32,7 @@
 - R4 GIVEN a CSV missing the required columns WHEN parsed THEN the system MUST throw `SheetFormatError` listing them.
 - R5 GIVEN messages and rows WHEN candidates are built THEN the system SHALL pair only messages that name a row's SKU, product (normalised token match) or client, skip `system`/`media`/`deleted`, and never exceed `max`.
 - R6 GIVEN candidates WHEN detection runs THEN the system SHALL make exactly one `LlmPort.classify` call, at temperature 0, with the versioned prompt id and hash.
-- R7 GIVEN an LLM response WHEN it fails schema validation, cites a `messageId`/`rowNo` not in the candidates, times out (20 s) or errors (incl. HTTP 402) THEN the system SHALL return the seeded ledger with `source: sample` and `fallbackReason`, and never invent a citation.
+- R7 GIVEN an LLM response WHEN it fails schema validation, cites a `messageId`/`rowNo` not in the candidates, times out (30 s; raised from 20 s after the first live Gemini run, commit b82d99c in the app repo) or errors (incl. HTTP 402) THEN the system SHALL return the seeded ledger with `source: sample` and `fallbackReason`, and never invent a citation.
 - R8 GIVEN a valid response WHEN the ledger is built THEN every item SHALL carry both citations taken from the parsed data (not from LLM text), and any unknown fact SHALL appear in `missing` and render as `[FALTA: …]`.
 - R9 GIVEN zero candidates WHEN detection runs THEN the system SHALL make no LLM call and return an empty live result with the message "No encontré contradicciones entre este chat y esta planilla".
 - R10 GIVEN any run THEN the system SHALL produce one `RunRecord`; the serverless function SHALL append it to `runs/runs.jsonl` (append-only; stdout in production) and never log chat text or keys.
@@ -40,15 +40,15 @@
 - R12 GIVEN `source: sample` WHEN shown THEN the UI SHALL label it "Datos de ejemplo" visibly.
 
 ## Task plan (atomic, test first)
-- [ ] T0 Scaffold npm workspace: `engine/` (TS strict, Vitest, zod), `app/`, `seed/`, `prompts/`, `justfile` with `verify` (typecheck + tests + build) — verify: `npm test -w engine`
-- [ ] T1 (R1, R2) `parseChatExport` with fixtures for Android and iOS es-locale exports (multi-line, media, system, deleted; strip U+200E/U+200F/U+202F; `a. m.`/`p. m.`; day-first; skip the encryption line). Media and system strings are regex lists, not fixed text; the Android fixture follows the real sample in research 06 (`d/M/yyyy, HH:mm - Autor: texto`, `<Multimedia omitido>`, `<Se editó este mensaje.>`, author-less system lines); iOS and 12h fixtures stay provisional. Fixtures are fictional; never commit a real export — verify: `npm test -- chat`
-- [ ] T2 (R3, R4) `parseSheetCsv` with header aliases, `;`/`,`, quoted fields — verify: `npm test -- sheet`
-- [ ] T3 (R5) `findCandidates` with normalisation (lowercase, accents, plurals `caja/cajas`) — verify: `npm test -- candidates`
-- [ ] T4 (R6, R7, R8, R9) `detectContradictions` with a fake `LlmPort` and recorded cassettes in `engine/test/cassettes/` (valid, invalid JSON, wrong citation, timeout, 402) — verify: `npm test -- detect`
-- [ ] T5 (R10) `RunRecord` builder + prompt hash — verify: `npm test -- run`
-- [ ] T6 Seed: `seed/andina-chat.txt`, `seed/andina-stock.csv`, `seed/andina-ledger.json` (the 3 day-one contradictions from scope §3.A.4); a test proves the seeded ledger is what the engine yields from the seed with the valid cassette — verify: `npm test -- seed`
-- [ ] T7 `prompts/contradiction-v1.md`: Spanish output, JSON schema, the citation rule, `[FALTA]` rule — verify: `npm test -- prompt` (file exists, hash stable, schema example parses)
-- [ ] T8 `engine/README` + root README flows/architecture section — verify: `npm test`
+- [x] T0 Scaffold npm workspace: `engine/` (TS strict, Vitest, zod), `app/`, `seed/`, `prompts/`, `justfile` with `verify` (typecheck + tests + build) — verify: `npm test -w engine`
+- [x] T1 (R1, R2) `parseChatExport` with fixtures for Android and iOS es-locale exports (multi-line, media, system, deleted; strip U+200E/U+200F/U+202F; `a. m.`/`p. m.`; day-first; skip the encryption line). Media and system strings are regex lists, not fixed text; the Android fixture follows the real sample in research 06 (`d/M/yyyy, HH:mm - Autor: texto`, `<Multimedia omitido>`, `<Se editó este mensaje.>`, author-less system lines); iOS and 12h fixtures stay provisional. Fixtures are fictional; never commit a real export — verify: `npm test -- chat`
+- [x] T2 (R3, R4) `parseSheetCsv` with header aliases, `;`/`,`, quoted fields — verify: `npm test -- sheet`
+- [x] T3 (R5) `findCandidates` with normalisation (lowercase, accents, plurals `caja/cajas`) — verify: `npm test -- candidates`
+- [x] T4 (R6, R7, R8, R9) `detectContradictions` with a fake `LlmPort` and recorded cassettes in `engine/test/cassettes/` (valid, invalid JSON, wrong citation, timeout, 402) — verify: `npm test -- detect`
+- [x] T5 (R10) `RunRecord` builder + prompt hash — verify: `npm test -- run`
+- [x] T6 Seed: `seed/andina-chat.txt`, `seed/andina-stock.csv`, `seed/andina-ledger.json` (the 3 day-one contradictions from scope §3.A.4); a test proves the seeded ledger is what the engine yields from the seed with the valid cassette — verify: `npm test -- seed`
+- [x] T7 `prompts/contradiction-v1.md`: Spanish output, JSON schema, the citation rule, `[FALTA]` rule — verify: `npm test -- prompt` (file exists, hash stable, schema example parses)
+- [x] T8 `engine/README` + root README flows/architecture section — verify: `npm test`
 - [ ] T9 (optional) `.xlsx` via SheetJS behind the same `SheetRow` contract
 - UI in `app/` (component tests with Testing Library for R11, R12 and the upload errors; every screen checked by screenshot against `docs/scope.md` §3 and §6):
   - L1 onboarding: Myko's 3 questions, the upload (chat + CSV, plus a "Usar datos de ejemplo" button), the "never asks for" list, the source map.
