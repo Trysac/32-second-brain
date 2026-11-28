@@ -1,0 +1,13 @@
+{
+  "kind": "response",
+  "response": {
+    "text": "Claro, aquí tienes: {contradictions: [",
+    "usage": {
+      "model": "gemini-2.5-flash",
+      "tokensIn": 812,
+      "tokensOut": 236,
+      "latencyMs": 910,
+      "costUsd": 0.0003
+    }
+  }
+}

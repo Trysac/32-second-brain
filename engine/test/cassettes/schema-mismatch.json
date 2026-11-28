@@ -1,0 +1,13 @@
+{
+  "kind": "response",
+  "response": {
+    "text": "{\"contradictions\":[{\"messageId\":\"m11\",\"rowNo\":2,\"kind\":\"inventada\"}]}",
+    "usage": {
+      "model": "gemini-2.5-flash",
+      "tokensIn": 812,
+      "tokensOut": 236,
+      "latencyMs": 910,
+      "costUsd": 0.0003
+    }
+  }
+}

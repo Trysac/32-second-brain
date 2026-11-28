@@ -1,0 +1,13 @@
+{
+  "kind": "response",
+  "response": {
+    "text": "{\"contradictions\":[{\"messageId\":\"m99\",\"rowNo\":2,\"kind\":\"stock_short\",\"summaryEs\":\"El chat confirma 40 cajas de aceite vegetal 900ml para Bodega Sur y la planilla tiene 12 en stock.\",\"confidence\":\"verificado\",\"missing\":[\"cantidad que llega el jueves\"],\"tier\":\"azul\",\"draftEs\":\"Hola, te confirmamos 12 cajas de aceite vegetal mañana y el resto apenas llegue el proveedor. ¿Te parece bien?\"},{\"messageId\":\"m13\",\"rowNo\":3,\"kind\":\"date_conflict\",\"summaryEs\":\"Minimarket Los Pinos pidió el arroz extra antes del viernes y la planilla promete la entrega el 2026-11-30.\",\"confidence\":\"verificado\",\"missing\":[],\"tier\":\"azul\",\"draftEs\":\"Hola, revisamos tu pedido de arroz y la entrega figura para el lunes. ¿Podemos adelantar parte del pedido?\"},{\"messageId\":\"m15\",\"rowNo\":4,\"kind\":\"qty_mismatch\",\"summaryEs\":\"En el chat se acordaron 20 cajas de detergente con Tienda Rivera y el pedido dice 30.\",\"confidence\":\"supuesto\",\"missing\":[\"precio unitario acordado\"],\"tier\":\"rojo\",\"draftEs\":\"Hola, confirmamos 20 cajas de detergente en polvo según lo acordado. Ajustaremos el pedido y la factura.\"}]}",
+    "usage": {
+      "model": "gemini-2.5-flash",
+      "tokensIn": 812,
+      "tokensOut": 236,
+      "latencyMs": 910,
+      "costUsd": 0.0003
+    }
+  }
+}
