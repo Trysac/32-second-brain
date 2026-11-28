@@ -1,7 +1,7 @@
 # Scope proposal: Mycelium challenge, Operations area
 
 Status: **proposal, awaiting Miguel's approval**. Nothing is built until he approves it.
-Inputs: `docs/hackathon-brief.md` §3 (challenge and judging), §5 (PDF gaps), §6–7 (tools, area); `docs/research/summary.md` (deep research, revision 2).
+Inputs: `docs/hackathon-brief.md` §3 (challenge and judging), §5 (PDF gaps), §6–7 (tools, area); `docs/research/summary.md` (deep research); `docs/research/03-prep-video.md` (what Mycelium said in the prep session; revision 3).
 
 ## 1. One-line pitch
 
@@ -18,13 +18,20 @@ The operations lead of a small LATAM distributor runs the day from WhatsApp, Exc
 
 ## 3. MVP: what the prototype shows
 
-### A. Onboarding: "day-one X-ray" with no connections (core deliverable; neither Mycelium PDF has one)
+### A. Onboarding: "day-one X-ray" (core deliverable; neither Mycelium PDF has one)
 
-Research basis: live WhatsApp group access is not realistic (Coexistence does not sync groups; per-message fees since Oct 2026), and long setup wizards lose users (summary §2–3).
+It follows Mycelium's own planned sequence: Miko guides, sources connect, the brain forms, an interview, then agents open by role (video §3). What it adds is the operations content and real value on day one.
 
-1. **Three questions.** Role, worst recurring problem, and which chats and files run the day. Typed, or by voice with Sol (optional; see §5).
-2. **Drop files, no OAuth.** Rosa uploads a WhatsApp chat export (.txt) and her stock and orders sheets. Bolete states what it will **never** ask for: tax credentials, bank access, margins, staff's personal phones.
-3. **Source map.** A map of where each piece of data lives (orders, stock, suppliers, routes, informal rules), who owns it, and the access rules per area.
+Research basis:
+- Mycelium wants it "superfácil… útil desde el día uno" and warns against handing over every agent at once (video §1–2).
+- Live access to WhatsApp groups is not realistic: Coexistence does not sync groups, and messages are billed per message since Oct 2026 (summary §2).
+
+1. **Miko asks 3 questions.** Role, worst recurring problem, and which chats and files run the day. Typed, or by voice with Sol (optional; see §5). Rosa says she runs operations, so **only Bolete opens**. The other agents stay closed until later.
+2. **Connect sources, WhatsApp first.**
+   - In the prototype, "connect WhatsApp" means uploading a chat export (.txt), so it works without the WhatsApp API.
+   - Rosa also uploads her stock and orders sheets.
+   - Bolete states what it will **never** ask for: tax credentials, bank access, margins, staff's personal phones.
+3. **Source map.** Rosa watches the brain form: a map of where each piece of data lives (orders, stock, suppliers, routes, informal rules), who owns it, and the access rules per area.
 4. **Day-one X-ray.** Before Rosa asks anything, Bolete shows 3 contradictions found in her own data. Example: "Pedido de Bodega Sur promete 40 cajas hoy; el Excel de stock tiene 12 (fila 88); el proveedor dijo 'llega el jueves' (chat, 26/11 18:42)". Each one cites the chat line and the sheet row.
 
 ### B. Three daily use cases
@@ -33,7 +40,7 @@ Research basis: live WhatsApp group access is not realistic (Coexistence does no
 |---|---|---|---|
 | 1 | "¿Qué pedidos de hoy están en riesgo y por qué?" | **Contradiction ledger.** Cross-checks orders, stock and supplier chats, and lists only the orders whose sources disagree. Each answer ends with *Verificado / Supuesto / No pude revisar*. It drafts the client message, which goes through the trust layer (below). | **Fully navigable** |
 | 2 | "¿Cómo atiendo al cliente X?" (asked by a new hire) | **Tribal rules.** Answers from rules mined from chats (e.g. "solo recibe antes de las 10", "no acepta reemplazos"), with who said each and when. A rule can be confirmed or marked outdated, so the knowledge stays when people leave. | 2–3 screens |
-| 3 | 7:00 a.m., before Rosa asks | **Calm brief.** One daily message: today's contradictions, late suppliers, and one decision for her. It replaces 14 chats. It builds on the daily stock report that cut unfulfilled sales from 20.4% to 7.0% at one Lima firm (summary §1, low evidence). | 2–3 screens |
+| 3 | Rosa opens Mycelium in the morning | **Operations Home: pending items and decisions.** One calm screen in Celia's chief-of-staff Home: today's contradictions, late suppliers, rules to confirm, and the 1–3 decisions only she can make. Each item closes in one tap: approve the draft, assign it or snooze it. It replaces the 14 chats. Mycelium asked for exactly this kind of Home (video §1). | 2–3 screens |
 
 **Trust layer (shown in use case 1, applies to all).**
 - Approval tiers by risk:
@@ -68,7 +75,7 @@ Rules shown on every screen: **every answer cites its source**, **actions wait f
 1. **0:00–0:30.** Rosa's morning: 14 WhatsApp chats, an Excel file, a client complaint.
 2. **0:30–1:30.** Onboarding: 3 questions, drop the chat export and the sheets, the source map, then the day-one X-ray with 3 contradictions.
 3. **1:30–2:30.** Use case 1, end to end: the question, the contradiction ledger with sources, the drafted message, approval, undo.
-4. **2:30–3:00.** A glimpse of use cases 2 and 3; why it matters to Mycelium (Bolete is only a one-line definition today); how to pilot it with a chat export and no integration work. Say clearly that the data is simulated.
+4. **2:30–3:00.** A glimpse of use cases 2 and 3. Why it matters to Mycelium: Bolete is only a one-line definition today, and operations has no agent flow. **"How we would launch it tomorrow"** (Nelly's question): a pilot with 3 distributors using only a chat export and their sheets, with no integration work. Say clearly that the data is simulated.
 
 ## 7. Timeline (deadline Sun 29 Nov, 12:00)
 

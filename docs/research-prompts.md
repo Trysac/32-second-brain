@@ -50,3 +50,32 @@ Output format:
 - Explicit list of what you could NOT verify.
 Rules: do not invent facts, prices or features; mark unverified items; prefer sources from 2025–2026.
 ```
+
+---
+
+## Prompt 3: The sponsor's own view (Mycelium) and the real operations day
+
+Why: the first two reports describe the market, but the jury is Mycelium. The 30% "challenge impact" criterion depends on what Mycelium already has and what it expects. Gaps found after reports 1–2 (`docs/research/summary.md` §6):
+- the prep session video was never analyzed;
+- Human OS and the `/setup-brain` interview were not read;
+- AI Brain Starter already ships `/ingest-whatsapp`, so "drop a chat export" may not be new;
+- there is no first-hand voice of an operations lead.
+
+Run it in Gemini Deep Research. Attach both Mycelium PDFs (deck and product screens) and paste the video link.
+
+```
+Act as a product analyst preparing a hackathon entry for Mycelium (mycelium-ai.co), the sponsor and the jury. The challenge: design the onboarding and the top 3 daily use cases for one area of a small LATAM company; I chose operations (Mycelium's agent "Bolete"). Attached: Mycelium's deck and product-screens PDFs. Prep session video: https://www.youtube.com/live/XYckvsbDCeY . Open-source base: https://github.com/mycelium-hq/ai-brain-starter and https://mycelium-ai.co/es/primeros-pasos .
+
+Answer with sources (URL, or video timestamp, or PDF page) for every claim:
+
+1. The prep session video: summarize what the Mycelium speakers say they expect from participants, what a great submission looks like, what they want to avoid, any example persona or company, and every hint about judging. Quote key sentences with timestamps.
+2. What Mycelium ALREADY ships (so I do not re-propose it): the /setup-brain interview (its questions and phases), the ingestion skills (/ingest-whatsapp, /ingest-gmail, /ingest-notion: input format, what they extract, limits), rituals (/rise, /journal, /sunday-review), the vault structure (how "where each datum lives" is stored), citations, approvals, audit log. Read the repo README, skills folder and docs.
+3. Human OS: what it is, how it works, how it connects to agents. The "Floors", "Maitake", "Rise" concepts.
+4. The colony: every agent named in the PDFs and site, its area, status (live, pilot, concept) and any screen shown. Everything said about Bolete.
+5. Who Mycelium sells to today and who the challenge targets (mipyme leaders vs larger firms); reconcile any contradiction.
+6. The real day of an operations or logistics lead at a 10–100 person LATAM distributor, from first-hand sources only (interviews, YouTube day-in-the-life videos, podcasts, forum posts by the people themselves, case studies with named companies): hour by hour, which chats and files they open, which decisions they make, which questions they ask colleagues. Quote their words in Spanish or Portuguese.
+7. Given points 1–6: what is still missing in Mycelium for operations that an onboarding plus 3 use cases could fill, and which of these ideas would be redundant with what already exists: (a) onboarding from a WhatsApp chat export + stock sheet with no OAuth; (b) alerts only on contradictions between chats and sheets, with citations; (c) approval tiers by risk with per-action undo; (d) capturing informal "tribal" rules with who said them and when; (e) a single 7:00 daily brief.
+
+Output: one section per point; a table "idea | already in Mycelium? (yes/partly/no + source) | gap it fills | risk of being redundant"; and an explicit list of what you could NOT verify or could not access (e.g. video without transcript).
+Rules: never invent quotes or timestamps; mark inferences as inferences; separate Mycelium's own claims from independent evidence.
+```
