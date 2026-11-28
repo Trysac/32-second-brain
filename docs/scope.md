@@ -1,11 +1,11 @@
 # Scope proposal: Mycelium challenge, Operations area
 
 Status: **proposal, awaiting Miguel's approval**. Nothing is built until he approves it.
-Inputs: `docs/hackathon-brief.md` §3 (challenge and judging), §5 (PDF gaps), §6–7 (tools, area).
+Inputs: `docs/hackathon-brief.md` §3 (challenge and judging), §5 (PDF gaps), §6–7 (tools, area); `docs/research/summary.md` (deep research, revision 2).
 
 ## 1. One-line pitch
 
-The operations lead of a small LATAM distributor runs the day from WhatsApp, Excel and memory. Mycelium's agent **Bolete** learns the operation during a 10-minute onboarding. From day one it answers "what is at risk today and why", citing its sources, and acts only after she approves.
+The operations lead of a small LATAM distributor runs the day from WhatsApp, Excel and memory. Mycelium's agent **Bolete** needs no connections to start. Rosa drops a chat export and her stock file, and in 10 minutes Bolete shows where her data lives and what contradicts what. From then on it flags only contradictions, cites the chat line or sheet row, and drafts actions that she approves and can undo.
 
 ## 2. Persona (the pitch follows her)
 
@@ -18,19 +18,31 @@ The operations lead of a small LATAM distributor runs the day from WhatsApp, Exc
 
 ## 3. MVP: what the prototype shows
 
-### A. Onboarding (core deliverable; neither Mycelium PDF has one)
+### A. Onboarding: "day-one X-ray" with no connections (core deliverable; neither Mycelium PDF has one)
 
-1. **Interview.** Bolete asks 5 short questions: role, team, daily decisions, worst recurring problem, tools. This can also be done by voice with Sol (optional; see §5).
-2. **Source map.** The user connects or declares sources: WhatsApp, Gmail, Sheets and Excel. Bolete shows a **map of where each piece of data lives** (orders, stock, suppliers, routes) and who owns it, with access rules per area.
-3. **Day-one screen.** Before Rosa asks anything, Bolete shows 3 findings taken from her own data, for example "4 pedidos de hoy en riesgo" or "el proveedor Z lleva 3 entregas tarde este mes". Each finding cites its source.
+Research basis: live WhatsApp group access is not realistic (Coexistence does not sync groups; per-message fees since Oct 2026), and long setup wizards lose users (summary §2–3).
+
+1. **Three questions.** Role, worst recurring problem, and which chats and files run the day. Typed, or by voice with Sol (optional; see §5).
+2. **Drop files, no OAuth.** Rosa uploads a WhatsApp chat export (.txt) and her stock and orders sheets. Bolete states what it will **never** ask for: tax credentials, bank access, margins, staff's personal phones.
+3. **Source map.** A map of where each piece of data lives (orders, stock, suppliers, routes, informal rules), who owns it, and the access rules per area.
+4. **Day-one X-ray.** Before Rosa asks anything, Bolete shows 3 contradictions found in her own data. Example: "Pedido de Bodega Sur promete 40 cajas hoy; el Excel de stock tiene 12 (fila 88); el proveedor dijo 'llega el jueves' (chat, 26/11 18:42)". Each one cites the chat line and the sheet row.
 
 ### B. Three daily use cases
 
-| # | Question Rosa asks | What Bolete does | Prototype depth |
+| # | Question | What Bolete does | Prototype depth |
 |---|---|---|---|
-| 1 | "¿Qué pedidos de hoy están en riesgo y por qué?" | Cross-checks the order sheet, stock and supplier WhatsApp messages. Lists the at-risk orders, each with a reason and a source. Drafts a message to the client, which Rosa approves before it is sent. | **Fully navigable** |
-| 2 | "¿Qué proveedor nos falló más este mes y cuánto nos costó?" | Ranks suppliers by delays and links them to lost or late orders. Suggests a backup supplier. | 2–3 screens |
-| 3 | "¿Cómo se procesa una devolución?" (asked by a new hire) | Builds the steps from past chats and emails, cites them, and names who to ask. | 2–3 screens |
+| 1 | "¿Qué pedidos de hoy están en riesgo y por qué?" | **Contradiction ledger.** Cross-checks orders, stock and supplier chats, and lists only the orders whose sources disagree. Each answer ends with *Verificado / Supuesto / No pude revisar*. It drafts the client message, which goes through the trust layer (below). | **Fully navigable** |
+| 2 | "¿Cómo atiendo al cliente X?" (asked by a new hire) | **Tribal rules.** Answers from rules mined from chats (e.g. "solo recibe antes de las 10", "no acepta reemplazos"), with who said each and when. A rule can be confirmed or marked outdated, so the knowledge stays when people leave. | 2–3 screens |
+| 3 | 7:00 a.m., before Rosa asks | **Calm brief.** One daily message: today's contradictions, late suppliers, and one decision for her. It replaces 14 chats. It builds on the daily stock report that cut unfulfilled sales from 20.4% to 7.0% at one Lima firm (summary §1, low evidence). | 2–3 screens |
+
+**Trust layer (shown in use case 1, applies to all).**
+- Approval tiers by risk:
+  - grey: Bolete reads only;
+  - blue: a draft that Rosa sends;
+  - red: changes data, needs explicit approval.
+- Every action shows exactly what will be sent or changed, and can be undone.
+- Bolete warns when approvals look automatic.
+- This matches Mycelium's "drafts only, you send" and fills its undo gap (summary §2).
 
 Rules shown on every screen: **every answer cites its source**, **actions wait for human approval**, and **the memory belongs to the company**. All three are Mycelium's own promises (brief §5).
 
@@ -54,9 +66,9 @@ Rules shown on every screen: **every answer cites its source**, **actions wait f
 ## 6. Demo plan (pitch of about 3 minutes)
 
 1. **0:00–0:30.** Rosa's morning: 14 WhatsApp chats, an Excel file, a client complaint.
-2. **0:30–1:30.** Onboarding: the interview, the source map, then the day-one screen with 3 findings.
-3. **1:30–2:30.** Use case 1, end to end: the question, the at-risk orders with sources, the drafted message, approval.
-4. **2:30–3:00.** A glimpse of use cases 2 and 3, why it matters to Mycelium (it gives Bolete a face), and how to pilot it.
+2. **0:30–1:30.** Onboarding: 3 questions, drop the chat export and the sheets, the source map, then the day-one X-ray with 3 contradictions.
+3. **1:30–2:30.** Use case 1, end to end: the question, the contradiction ledger with sources, the drafted message, approval, undo.
+4. **2:30–3:00.** A glimpse of use cases 2 and 3; why it matters to Mycelium (Bolete is only a one-line definition today); how to pilot it with a chat export and no integration work. Say clearly that the data is simulated.
 
 ## 7. Timeline (deadline Sun 29 Nov, 12:00)
 
@@ -73,7 +85,7 @@ Construye en Público (optional): about 3 posts (Fri kickoff, Sat prototype, Sun
 ## 8. Mapping to the judging criteria
 
 - **Impact (30%).** It fills Bolete's missing screen and the missing onboarding.
-- **Innovation (20%).** Proactive findings on day one, plus WhatsApp-native operations knowledge.
-- **Technical viability (20%).** A coherent, navigable flow with sources and approvals.
-- **Implementation viability (20%).** It extends an existing agent on the AI Brain Starter base.
+- **Innovation (20%).** Bolete alerts on contradictions, not on everything. Onboarding needs no connections. Tribal rules keep their lineage. It avoids the 7 obvious ideas in summary §3.
+- **Technical viability (20%).** A coherent, navigable flow with sources, the Verified/Assumed footer, approval tiers and undo.
+- **Implementation viability (20%).** It extends an existing agent on the AI Brain Starter base. A pilot needs only file exports: no WhatsApp API and no ERP connector.
 - **Presentation (10%).** A single persona, followed end to end.
