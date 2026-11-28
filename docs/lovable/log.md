@@ -85,7 +85,9 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - App commits: 189bb80 T17-T22 corrected sheet, `.ics` reminders, dismiss with undo, transcripts listed, cost and time, re-read the Sheets link · 88b14c7 T23 client aliases · 869af94 T24 `price_mismatch` / `address_mismatch` with prompt `contradiction-v2` (chosen only when the sheet has a price or address column; v1 unchanged) · 3f81cf8 T25 several chat exports per review, citations name the chat file.
 - Local checks: vitest 98/98, tsc clean, eslint 0 errors (6 pre-existing warnings). Tests use cassettes only.
 - Cost line pricing source: Gemini Developer API pricing page, gemini-3.8-flash introductory rate until 2026-12-31.
-- Not verified yet: Lovable preview run of V3 (preview asks for a lovable.dev sign-in); real mic capture.
+- Lovable preview check (3f81cf8 synced): demo zip with media, plus `rutas.txt` added as a second chat, plus `andina-stock-day2.csv`, media reading on. Live run, 3 contradictions, S/ 374.40 at risk; citations read "Chat andina-chat-media.zip · línea 22". "Cómo lo revisé": 19 messages and 16 rows, 2 of 2 media read, 18 pairs, gemini-3.8-flash 5.0 s, "Revisé en 9.1 s · 5,818 tokens · ≈ US$ 0.007", prompt `contradiction-v2 · ce3e06cdbb6a` (the day-2 sheet has `precio`).
+- Dismiss and undo on the preview: "No es una contradicción" hides item 01 and shows Deshacer; Deshacer brings it back.
+- Not verified on the preview: the corrected sheet and `.ics` downloads (buttons present, files not downloaded; covered by tests), saving an alias, the Sheets re-read; real mic capture.
 
 ## Open
 - Not published; hosting undecided.
