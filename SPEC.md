@@ -6,7 +6,7 @@
 
 ## Out of Scope
 - Live WhatsApp, Gmail, Sheets or ERP connections; authentication; mobile apps; other Mycelium areas.
-- `.xlsx` input (optional stretch, after T9); voice-note transcription.
+- Voice-note transcription. (`.xlsx` input moved in scope: T9 done.)
 - Real sends: every "send" is a draft that the user copies.
 
 ## Architecture (ADR-002, supersedes ADR-001)
@@ -49,7 +49,7 @@
 - [x] T6 Seed: `seed/andina-chat.txt`, `seed/andina-stock.csv`, `seed/andina-ledger.json` (the 3 day-one contradictions from scope §3.A.4); a test proves the seeded ledger is what the engine yields from the seed with the valid cassette — verify: `npm test -- seed`
 - [x] T7 `prompts/contradiction-v1.md`: Spanish output, JSON schema, the citation rule, `[FALTA]` rule — verify: `npm test -- prompt` (file exists, hash stable, schema example parses)
 - [x] T8 `engine/README` + root README flows/architecture section — verify: `npm test`
-- [ ] T9 (optional) `.xlsx` via SheetJS behind the same `SheetRow` contract
+- [x] T9 (optional) `.xlsx` read in the browser (own zip + sheet XML reader, no SheetJS) behind the same `SheetRow` contract; app commit ea044c6
 - UI in `app/` (component tests with Testing Library for R11, R12 and the upload errors; every screen checked by screenshot against `docs/scope.md` §3 and §6):
   - L1 onboarding: Myko's 3 questions, the upload (chat + CSV, plus a "Usar datos de ejemplo" button), the "never asks for" list, the source map.
   - L2 day-one X-ray (R12) + `app/functions/classify.ts` (R6, R10), tested with cassettes.
