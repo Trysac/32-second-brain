@@ -36,8 +36,18 @@ These were to be shared at the kickoff on 27 Nov ([S1]); they are not on the pub
 
 ## 3. "Second brain" challenge
 
-- Exact brief: **pending — from the kickoff material**.
-- Company behind it: **pending**. No public source links a company to it. Belo is the only named sponsor [S1], but nothing ties Belo to this challenge.
+Source: 30X HackRadar app, "Equipos" tab, screenshot supplied by Miguel at 21:28 on 2026-11-27 [S4].
+
+| Challenge | Slots | Note |
+|---|---|---|
+| Banca agéntica | full | "Pide tu belotag" (Belo) |
+| Plata sin fronteras | 21 of 70 free | "Pide tu belotag" (Belo) |
+| **Comienza con tu segundo cerebro** | 15 of 70 free | **Miguel's challenge** |
+
+- Exact brief: the title alone, **"Comienza con tu segundo cerebro"** ("Start with your second brain"). HackRadar shows no further text.
+- Company behind it: not named. The two other challenges ask for a Belo account (belotag); this one does not, which points to 30X itself as the owner (its "AI Second Brain" course, [S2]). This is inferred, not confirmed.
+- Team: Miguel participates **solo** ("Participo solo / no buscamos más integrantes" is checked).
+- Reading of the title: "start with" points to onboarding — getting a person from zero to a working second brain fast, rather than an advanced knowledge system.
 - Context signal (not the brief): 30X sells a 3-week course "AI Second Brain" [S2]: an AI system that runs on the user's own computer and works over their data — memory across conversations, decision support, meeting follow-ups, a "voice fingerprint", a knowledge graph, and connectors to Gmail, Calendar and Apollo. Judges from 30X will likely recognize these capabilities.
 
 ## 4. What a winning submission must show (inferred until criteria arrive)
@@ -56,4 +66,5 @@ Inferred from "real company challenges, implemented with the companies" [S1]:
 - [S1] 30X Hackathon official site — https://hackathon.30x.com/ — read 2026-11-27 (page shows "27 al 29 de noviembre // LATAM", no publish date).
 - [S2] 30X "AI Second Brain" course — https://30x.com/ai-second-brain — read 2026-11-27 (page dated Nov 27, 2026).
 - [S3] 30X registration page — https://hackathon.30x.com/inscripcion — read 2026-11-27 (no date; says registration not yet open, contradicting [S1]).
+- [S4] 30X HackRadar (participant app), "Equipos" tab — screenshot supplied by Miguel, 2026-11-27 21:28.
 - Event flyer (image supplied by Miguel): 27–29 Nov 2026, virtual for all LATAM, hubs to be announced, "Hackathons 30X × Makers".
