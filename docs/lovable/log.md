@@ -2,7 +2,7 @@
 
 - Project: "Bolete Operations Agent" in Miguel's Lovable account, not published.
 - Date: 2026-11-28.
-- Prompts sent: P1 to P5 from `prompts.md`, one each, about 5 credits. Balance not read.
+- Prompts sent: P1 to P5 from `prompts.md`, one each, about 5 credits. Balance read later in the project menu: 15.6 used, 89.4 left.
 
 ## Differences from `prompts.md`
 - P2 also asked for agent chips (Bolete open, others locked) and a "Leí 1 chat y 1 planilla" summary step.
@@ -23,6 +23,13 @@
 - "Lo que Bolete lee" heading on /fuentes, "Solo lo que se salió de lo normal hoy." on /inicio.
 - "Ver borrador" / "Ocultar borrador", "Cancelar" / "Aprobar", "Volver a pendiente".
 
+## Engine sync (commit c80f4c9 in the Lovable repo)
+- `src/engine/` is a copy of `engine/src` plus `prompts/contradiction-v1.md`, synced as-is and ignored by eslint.
+- `src/lib/classify.functions.ts` ports `app/functions/classify.ts` as a TanStack server function. The key comes only from the server env.
+- Onboarding with two uploaded files parses them in the browser, sends only candidate pairs, and maps the result to the UI items. A `.zip`, unreadable files or any LLM failure fall back to the seeded ledger with "No pude revisar tus archivos esta vez. Te muestro datos de ejemplo."
+- Checks: tsc OK, vitest 15/15, build OK, server code absent from the client bundle. Preview: fictional files uploaded, the server function was reached and fell back because no key is set locally.
+
 ## Open
-- Engine not synced: Lovable shows mock data only (see "Later" in `prompts.md`).
+- Set the Lovable secret `GEMINI_API_KEY` (owner only); until then every upload shows sample data.
 - Not published; hosting undecided.
+- Repo visibility: private for now.
