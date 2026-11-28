@@ -70,6 +70,20 @@
 - [x] T10 (R13) paste + Sheets link · [x] T11 (R14) open promises · [x] T12 (R15) money at risk · [x] T13 (R16) WhatsApp link
 - [x] T14 (R17) media from zip + seed demo zip (fictional TTS audio, drawn order photo) · [x] T15 (R18) compare + day-2 seed sheet · [x] T16 (R19) Ask Bolete
 
+## v3 (2026-11-28; app repo, each test first; every High and Medium item of the v3 backlog)
+- R20 GIVEN a review of an uploaded sheet WHEN "Descargar planilla corregida" THEN the app SHALL return the same CSV (same delimiter and rows) plus a `revisar_bolete` column with "chat línea N dice X (antes Y)"; a qty_mismatch with a numeric chat value SHALL also set `pedido` to it. Nothing else changes.
+- R21 GIVEN shown items with a `fecha_entrega` WHEN "Agregar recordatorios" THEN the app SHALL return an RFC 5545 `.ics` with one all-day event per dated item, citing the chat line; undated items are skipped.
+- R22 GIVEN an item WHEN Rosa marks "No es una contradicción" THEN it SHALL leave the list and the total (kept by kind + sku + client, persisted), the next held item SHALL take its place, and an undo SHALL restore it.
+- R23 GIVEN transcribed media WHEN "Cómo lo revisé" opens THEN it SHALL list each chat line, `audio|foto` and the first 200 characters read.
+- R24 GIVEN a live review WHEN shown THEN the page SHALL state time, tokens and an estimated cost in USD from per-model prices in code (source and date in a comment), adding media and question calls.
+- R25 GIVEN a sheet read from a Google Sheets link WHEN "Volver a leer la planilla" THEN the app SHALL fetch it again, rerun detection with the stored chat, and show the comparison (R18) without a new upload.
+- R26 GIVEN aliases ("Sur" = "Bodega Sur") WHEN candidates are found THEN a message SHALL match a row when its text or its author names the row's client or an alias; aliases are persisted and editable.
+- R27 GIVEN a `precio` or `direccion` column WHEN chat and sheet disagree THEN detection SHALL also report `price_mismatch` and `address_mismatch` with prompt `contradiction-v2`; money at risk for price = |chat − planilla| × pedido; `contradiction-v1` and its cassettes stay unchanged.
+- R28 GIVEN several chat exports WHEN uploaded together THEN one review SHALL read them all (≤40 pairs in total), and each citation SHALL name its chat ("Chat <archivo> · línea N"); the first chat keeps ids `m<line>`, the others `c<k>-m<line>`.
+- [ ] T17 (R20) corrected sheet · [ ] T18 (R21) .ics · [ ] T19 (R22) dismiss + undo · [ ] T20 (R23) transcripts listed
+- [ ] T21 (R24) cost and time · [ ] T22 (R25) re-read Sheets link · [ ] T23 (R26) client aliases
+- [ ] T24 (R27) price and address kinds · [ ] T25 (R28) several chats per review
+
 ## Open questions (≤5, closed)
 - Runtime LLM: Gemini Flash via `GEMINI_API_KEY` from env (free tier). Hosting (Cloudflare Pages or other) and whether to also mirror the UI in Lovable: Miguel decides at the end.
 
