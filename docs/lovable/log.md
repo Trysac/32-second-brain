@@ -36,6 +36,34 @@
 - Third run: 4.2 s, source live, 3 of 3 contradictions found (stock_short chat 1/row 2, qty_mismatch chat 3/row 4, date_conflict chat 2/row 3), conflict values correct, no sample badge.
 - The same model and thinking fix went to `app/functions/classify.ts` here; app tests 20/20, typecheck OK.
 
+## Spec check and second pass (2026-11-28, commit f8bfab0 in the Lovable repo)
+Spec check before the pass: R1, R3, R5-R9, R11, R12 and L1, L3-L5 met. Gaps found:
+- R2: an unreadable chat fell back silently; accepted formats were never shown.
+- R4: missing CSV columns were not named in the UI.
+- Items beyond three were dropped, not kept. `.zip` was accepted but never unpacked.
+
+End-to-end bugs found in the local preview:
+- The CSV slot showed the WhatsApp format message.
+- An unreadable file still showed "Leí 1 chat y 1 planilla" and "Leído" in Fuentes.
+- Inicio contradictions used their own decision keys, kept approved items, and let Aprobar skip the red-tier confirmation.
+- Inicio named "Aceites del Norte"; the chat says "Aceites del Valle".
+- Pedidos showed internal ids. The red-tier dialog always named Finanzas.
+- Decisions and edited drafts are keyed by item id, which repeats across runs.
+
+Fixed and added:
+- Files are read and checked when picked: chat `.txt` or `.zip` (inflated in the browser, no dependency), CSV with its own message. Errors show accepted formats (R2) and missing columns (R4). Continuar waits for two readable files. A summary line per file ("15 mensajes de 6 personas, 25/11 al 27/11").
+- Radiografía: plain reason for any fallback; items held beyond three behind "Guardé N más"; "Cómo lo revisé" with messages, rows, pairs sent, model, latency, tokens and prompt hash; "Descargar informe" (.md with citations).
+- Pedidos: the draft is editable and copyable, approval also copies it; line number instead of id; second approver by kind.
+- Inicio: lists only pending pedidos and links to Pedidos.
+- A new result clears pedido decisions and edited drafts.
+- Checks: tsc OK, vitest 29/29, eslint 0 errors.
+
+Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina-stock.csv`):
+- 15 of 20 lines read as messages: system lines, `<Multimedia omitido>` and the deleted message excluded; the two-line message joined.
+- 12 pairs sent, 5.5 s, 2053+426 tokens, 3 contradictions: chat 11/row 2 (rojo), chat 15/row 4, chat 13/row 3.
+- A real deflate `.zip` built in the browser read correctly. A CSV without stock columns listed them and blocked Continuar.
+- Editing a draft, approving, the red dialog, Inicio updating and persistence all passed.
+
 ## Open
 - Not published; hosting undecided.
 - Repo visibility: private for now.
