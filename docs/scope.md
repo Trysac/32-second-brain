@@ -60,7 +60,14 @@ Rules shown on every screen: **every answer cites its source**, **actions wait f
 ## 4. Out of scope
 
 - Real integrations: WhatsApp, Gmail and Sheets are simulated with mock data.
-- **Open decision (Miguel):** mock only, or real contradiction detection on one uploaded chat export plus one CSV. Report 05 finds the real option feasible: parse both files in the browser, send only candidate pairs to one Flash-class LLM call, and keep a seeded pre-computed ledger behind the same screen as the fallback. CSV first; `.xlsx` optional. The per-call AI price is unverified, so test it once early.
+- Live integrations beyond the two uploaded files.
+
+**Decided (Miguel, 2026-11-28): real detection with a seeded fallback.** Contradiction detection runs for real on one uploaded chat export (.txt) plus one stock/orders CSV:
+1. Both files are parsed in the browser, deterministically.
+2. Only candidate pairs (chat lines that name a SKU or client found in the CSV) go to one Flash-class LLM call per run.
+3. A seeded, pre-computed ledger sits behind the same screen; if the call fails or runs out of credits, the demo shows it, labelled as sample data.
+4. CSV first; `.xlsx` is optional. The per-call AI price is unverified, so test it once early (report 05, check 2).
+All other screens use mock data.
 - Other areas, mobile apps and authentication.
 
 ## 5. Stack
@@ -69,6 +76,7 @@ Rules shown on every screen: **every answer cites its source**, **actions wait f
 |---|---|---|
 | Navigable prototype | **Lovable Pro** (hackathon code, 100 credits) | Free |
 | Brand look | Mycelium press kit (mycelium-ai.co/press) | Free |
+| Runtime LLM (contradiction call) | Lovable AI, Flash-class model; or an edge function with our own Gemini key stored as a Lovable secret (Miguel sets it) | Lovable credits, or Gemini free tier |
 | Voice interview (optional) | **Sol AI Plus** (participant coupon) with LATAM voice | Free, first month |
 | Mock data | Hand-written JSON for the Andina distributor, kept in this repo | Free |
 | Pitch video | Screen recording plus voice-over | Free |
@@ -79,7 +87,7 @@ Rules shown on every screen: **every answer cites its source**, **actions wait f
 1. **0:00–0:30.** Rosa's morning: 14 WhatsApp chats, an Excel file, a client complaint.
 2. **0:30–1:30.** Onboarding: 3 questions, drop the chat export and the sheets, the source map, then the day-one X-ray with 3 contradictions.
 3. **1:30–2:30.** Use case 1, end to end: the question, the contradiction ledger with sources, the drafted message, approval, undo.
-4. **2:30–3:00.** A glimpse of use cases 2 and 3. Why it matters to Mycelium: Bolete has no screen or case in the deck and screens PDFs (brief §5), none on any public Mycelium page (extraction 04 §4), and no flow in the prep session (video §4). **"How we would launch it tomorrow"** (Nelly's question): a pilot with 3 distributors. Each one uploads a chat export and its sheets in the Bolete onboarding; there is no OAuth, no IT memo and no WhatsApp API. Bolete builds on what Mycelium already ships: its WhatsApp sync, the `cierre-de-llamada` approval gate and `[FALTA: …]` marker, the rule-conflict check and Celia's Home. Say clearly that the data is simulated.
+4. **2:30–3:00.** A glimpse of use cases 2 and 3. Why it matters to Mycelium: Bolete has no screen or case in the deck and screens PDFs (brief §5), none on any public Mycelium page (extraction 04 §4), and no flow in the prep session (video §4). **"How we would launch it tomorrow"** (Nelly's question): a pilot with 3 distributors. Each one uploads a chat export and its sheets in the Bolete onboarding; there is no OAuth, no IT memo and no WhatsApp API. Bolete builds on what Mycelium already ships: its WhatsApp sync, the `cierre-de-llamada` approval gate and `[FALTA: …]` marker, the rule-conflict check and Celia's Home. Say clearly which parts are live (the contradiction check on the uploaded files) and which are simulated (everything else).
 
 Scene texture comes from published distributor cases (extraction 04 §4): the 17:00 order cutoff, "¿dónde está mi pedido?" calls, and stock Excel that is out of date. Use them as story, not as statistics.
 
@@ -99,6 +107,6 @@ Construye en Público (optional): about 3 posts (Fri kickoff, Sat prototype, Sun
 
 - **Impact (30%).** It fills Bolete's missing screen and the missing onboarding.
 - **Innovation (20%).** The chat-versus-sheet cross-check has no counterpart in Mycelium. Onboarding needs no IT. Rules carry proof and expiry. Undo is new. It avoids the 7 obvious ideas in summary §3 and does not claim things Mycelium already has.
-- **Technical viability (20%).** A coherent, navigable flow with sources, the Verified/Assumed footer, impact tiers and undo.
+- **Technical viability (20%).** Real contradiction detection on the uploaded files, with a fallback. A coherent, navigable flow with sources, the Verified/Assumed footer, impact tiers and undo.
 - **Implementation viability (20%).** It extends skills Mycelium already ships, named one by one. A pilot needs only file exports: no WhatsApp API and no ERP connector.
 - **Presentation (10%).** A single persona, followed end to end.
