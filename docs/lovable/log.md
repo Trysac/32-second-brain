@@ -134,6 +134,11 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - Not checked: Esc on the preview (covered by the test only).
 - Custody note: the RED test was confirmed failing locally (`@/lib/tour` missing) but committed together with the code in 6c1549e, not as a separate RED commit. diff-reviewer PASS on the working tree equal to 9d10df4..6c1549e and on 00f1df7..3ff704e. Next tasks: RED commit, then `.claude/.tdd-green`, then GREEN.
 
+## Project name restored (2026-11-28)
+- The Lovable project name had become "Bolete Company Brain" and the URL subdomain "bolete-company-brain". No Lovable commits exist (all commits are ours), so only the name had drifted.
+- Renamed in Settings → General: name "Bolete Operations Agent", subdomain "bolete-operations-agent" (toasts "Proyecto renombrado" and "URL subdomain updated successfully"). Future published URL: `https://bolete-operations-agent.lovable.app`.
+- Rule: Lovable gets no editorial say. Names, copy and code come from this repo pair; check Settings → General after any Lovable chat use.
+
 ## Open
 - Not published; hosting undecided.
 - Repo visibility: private for now.
