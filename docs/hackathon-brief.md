@@ -10,7 +10,7 @@ Research date: 2026-11-27 (kickoff day). Sources are listed at the end; every fa
 | In-person hubs | Coworking hubs in Caracas, Lima and Bogotá (flyer: "to be announced") | [S1] |
 | Registration close | 26 Nov | [S1] |
 | Kickoff | 27 Nov — challenges, judging, itinerary and prizes are announced here | [S1] |
-| **Submission deadline** | **29 Nov** ("Deadline para subir proyectos"); hour not published | [S1] |
+| **Submission deadline** | **29 Nov, 12:00 p.m.** (hour from [S4]) | [S1], [S4] |
 | Demo Day | 30 Nov and 1 Dec, "in front of companies" | [S1] |
 | Winners | 2 Dec | [S1] |
 | Cost | Free; registration mandatory | [S1] |
@@ -24,47 +24,50 @@ Research date: 2026-11-27 (kickoff day). Sources are listed at the end; every fa
 | Partners | Makers, Lovable, Next, Utel, Municipalidad de Santiago de Surco, Nxtep, Opportuni, Asilo Digital, JaveBlockchain, Cluster, Escuela de Computación UCV, Ciudadela Digital | [S1] |
 | Contact | hackathones@30x.com | [S1] |
 
-## 2. Not published anywhere found (as of 2026-11-27)
+## 2. Facts from HackRadar (participant app, read 2026-11-27) [S4]
 
-1. The 3 company challenges, their companies and briefs — including the "second brain" challenge.
-2. Judging criteria and weights.
-3. Submission format (form, video, pitch deck) beyond a public repo.
-4. Prize amounts and categories.
-5. Max team size, Demo Day format and length, mentor names.
+| Item | Value |
+|---|---|
+| **Submission deadline** | **Sun 29 Nov, 12:00 p.m.** (HackRadar "Mi proyecto") |
+| Event window in the app | 26 Nov – 2 Dec |
+| Submission fields | Project name, description (max 5000 characters), public GitHub repo URL, pitch URL, demo URL |
+| Benefits | Google Cloud credits up to USD 300; Lovable Plan Pro 1 discount (100 credits, monthly); Sol AI Plus first month free |
+| Mentors | Listed under `/mentors` with "Agendar sesión" (e.g. a Lead Software Engineer at EPAM: architecture, AI in business processes) |
 
-These were to be shared at the kickoff on 27 Nov ([S1]); they are not on the public site. **Miguel has the kickoff material** (he already picked the challenge): paste the challenge text into §3 and the judging criteria into §4.
+Still not published: prize amounts, Demo Day format and length, max team size.
 
-## 3. "Second brain" challenge
+## 3. "Comienza con tu segundo cerebro" — Mycelium challenge (no code)
 
-Source: 30X HackRadar app, "Equipos" tab, screenshot supplied by Miguel at 21:28 on 2026-11-27 [S4].
+Source: HackRadar `/recursos/segundo-cerebro` [S5]. Owner: **Mycelium** (corrects the earlier guess of 30X). Miguel participates **solo**.
 
-| Challenge | Slots | Note |
+- **Context.** Company information is spread across Gmail, Linear, SharePoint, the CRM and chats; people interrupt each other to find things. Mycelium is the company's memory: a map of where each piece of data lives, which any AI can query and use (e.g. to build a report or dashboard), without lock-in to one AI provider.
+- **Task.** Pick one area (sales, finance, legal, marketing, operations or engineering) and answer:
+  1. *How does it start?* Design the onboarding: the initial interview that learns who the person is and what they need, how the area's information sources get mapped, and what they see on day one to understand the value.
+  2. *What is it for every day?* The 3 most valuable use cases for that area, with real questions someone would ask the company memory and what Mycelium does with the answer.
+- **Starter ideas.** New hire: "where is project X and who do I talk to?"; sales manager: "which clients have not replied in two weeks?" plus a follow-up draft; legal: latest contract version and who approved it; access rules between areas (what finance shares with marketing).
+- **Deliverable.** A navigable prototype or mockups of the onboarding and at least one use case (Figma, Lovable or any tool), plus a pitch that follows a real person from first login to solving something concrete. **The prototype replaces the repository.** The submission form still has a GitHub repo field (§2); this repo carries the README, flows and architecture.
+- **Judging (1–5 per criterion; top 10 per challenge go to the final).**
+
+| Criterion | Weight | Question |
 |---|---|---|
-| Banca agéntica | full | "Pide tu belotag" (Belo) |
-| Plata sin fronteras | 21 of 70 free | "Pide tu belotag" (Belo) |
-| **Comienza con tu segundo cerebro** | 15 of 70 free | **Miguel's challenge** |
+| Challenge impact | 30% | Does it solve the sponsor's real problem? |
+| Innovation | 20% | Beyond the obvious; AI used with intent? |
+| Technical viability | 20% | No code: is the prototype clear and coherent? |
+| Implementation viability | 20% | Could the sponsor turn it into product or test it soon? |
+| Presentation | 10% | Problem, solution and audience understood? |
 
-- Exact brief: the title alone, **"Comienza con tu segundo cerebro"** ("Start with your second brain"). HackRadar shows no further text.
-- Company behind it: not named. The two other challenges ask for a Belo account (belotag); this one does not, which points to 30X itself as the owner (its "AI Second Brain" course, [S2]). This is inferred, not confirmed.
-- Team: Miguel participates **solo** ("Participo solo / no buscamos más integrantes" is checked).
-- Reading of the title: "start with" points to onboarding — getting a person from zero to a working second brain fast, rather than an advanced knowledge system.
-- Context signal (not the brief): 30X sells a 3-week course "AI Second Brain" [S2]: an AI system that runs on the user's own computer and works over their data — memory across conversations, decision support, meeting follow-ups, a "voice fingerprint", a knowledge graph, and connectors to Gmail, Calendar and Apollo. Judges from 30X will likely recognize these capabilities.
+- **Mycelium resources.** AI Brain Starter step-by-step (https://mycelium-ai.co/es/primeros-pasos); open-source repo (https://github.com/mycelium-hq/ai-brain-starter, "ready for Claude Code"); Mycelium deck (PDF); product screens (PDF); prep session video (https://www.youtube.com/live/XYckvsbDCeY). The two PDFs are Google Drive links in HackRadar.
 
-## 4. What a winning submission must show (inferred until criteria arrive)
+## 4. Extra challenge: Construye en Público [S6]
 
-From the stated rules [S1] — hard requirements:
-- Built after kickoff; public repo during review; uploaded by 29 Nov.
-- A **functional** project, demoable live to the company on Demo Day.
-
-Inferred from "real company challenges, implemented with the companies" [S1]:
-- Solves the company's stated pain, with a measurable before/after (time saved, answers found).
-- Works on realistic data, cites where each answer came from (trust), and respects privacy.
-- Clear path to production with that company (deployment, cost per user).
+Stacks on top of any challenge; no form. Post on LinkedIn, X, Instagram or TikTok, tag 30X and Makers (@makers_fellowship), use #Hackathon30X, and send each post link to the WhatsApp group from kickoff until Tue 1 Dec. Posts not sent to the group do not count. Judged on consistency over the weekend, content that helps others understand the build, format creativity and community conversation.
 
 ## 5. Sources
 
 - [S1] 30X Hackathon official site — https://hackathon.30x.com/ — read 2026-11-27 (page shows "27 al 29 de noviembre // LATAM", no publish date).
 - [S2] 30X "AI Second Brain" course — https://30x.com/ai-second-brain — read 2026-11-27 (page dated Nov 27, 2026).
 - [S3] 30X registration page — https://hackathon.30x.com/inscripcion — read 2026-11-27 (no date; says registration not yet open, contradicting [S1]).
-- [S4] 30X HackRadar (participant app), "Equipos" tab — screenshot supplied by Miguel, 2026-11-27 21:28.
+- [S4] 30X HackRadar (participant app) — "Equipos" screenshot supplied by Miguel (2026-11-27 21:28), then `/`, `/team/project`, `/agenda`, `/recursos`, `/mentors` read in Miguel's browser, 2026-11-27.
+- [S5] HackRadar `/recursos/segundo-cerebro` — read 2026-11-27.
+- [S6] HackRadar `/recursos/build-in-public` — read 2026-11-27.
 - Event flyer (image supplied by Miguel): 27–29 Nov 2026, virtual for all LATAM, hubs to be announced, "Hackathons 30X × Makers".
