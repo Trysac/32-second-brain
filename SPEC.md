@@ -9,9 +9,10 @@
 - `.xlsx` input (optional stretch, after T9); voice-note transcription.
 - Real sends: every "send" is a draft that the user copies.
 
-## Architecture (ADR-001)
+## Architecture (ADR-002, supersedes ADR-001)
 - `engine/`: a pure TypeScript core (no React, no network, no DOM), tested with Vitest in this repo. Hexagonal: domain + `LlmPort`.
-- The Lovable app is the UI shell and the adapter. It copies `engine/src` in as `src/engine/` with `scripts/sync-engine.mjs` and implements `LlmPort` in one edge function.
+- `app/`: Vite + React + TypeScript UI in this repo, importing `engine/` directly (npm workspace). Container/presentational split; screens in `app/src/screens/`, atoms in `app/src/ui/`.
+- `app/functions/classify.ts`: one serverless function (Cloudflare Pages Functions shape) that implements `LlmPort` against Gemini Flash with `GEMINI_API_KEY` from env, and appends `RunRecord` to `runs/runs.jsonl` locally (stdout in production). Local dev serves it through a Vite dev proxy.
 - `seed/`: fictional Distribuidora Andina data, shared by tests, the fallback and the mock screens.
 
 ## Interface Contracts
@@ -39,7 +40,7 @@
 - R12 GIVEN `source: sample` WHEN shown THEN the UI SHALL label it "Datos de ejemplo" visibly.
 
 ## Task plan (atomic, test first)
-- [ ] T0 Scaffold `engine/` (TS strict, Vitest, zod), `seed/`, `prompts/`, `scripts/sync-engine.mjs` — verify: `cd engine && npm test`
+- [ ] T0 Scaffold npm workspace: `engine/` (TS strict, Vitest, zod), `app/`, `seed/`, `prompts/`, `justfile` with `verify` (typecheck + tests + build) — verify: `npm test -w engine`
 - [ ] T1 (R1, R2) `parseChatExport` with fixtures for Android and iOS es-locale exports (multi-line, media, system, deleted; strip U+200E/U+200F/U+202F; `a. m.`/`p. m.`; day-first; skip the encryption line). Media and system strings are regex lists, not fixed text; the Android fixture follows the real sample in research 06 (`d/M/yyyy, HH:mm - Autor: texto`, `<Multimedia omitido>`, `<Se editó este mensaje.>`, author-less system lines); iOS and 12h fixtures stay provisional. Fixtures are fictional; never commit a real export — verify: `npm test -- chat`
 - [ ] T2 (R3, R4) `parseSheetCsv` with header aliases, `;`/`,`, quoted fields — verify: `npm test -- sheet`
 - [ ] T3 (R5) `findCandidates` with normalisation (lowercase, accents, plurals `caja/cajas`) — verify: `npm test -- candidates`
@@ -49,19 +50,19 @@
 - [ ] T7 `prompts/contradiction-v1.md`: Spanish output, JSON schema, the citation rule, `[FALTA]` rule — verify: `npm test -- prompt` (file exists, hash stable, schema example parses)
 - [ ] T8 `engine/README` + root README flows/architecture section — verify: `npm test`
 - [ ] T9 (optional) `.xlsx` via SheetJS behind the same `SheetRow` contract
-- Lovable (UI, checked by screenshot against `docs/scope.md` §3 and §6, no unit tests):
+- UI in `app/` (component tests with Testing Library for R11, R12 and the upload errors; every screen checked by screenshot against `docs/scope.md` §3 and §6):
   - L1 onboarding: Myko's 3 questions, the upload (chat + CSV, plus a "Usar datos de ejemplo" button), the "never asks for" list, the source map.
-  - L2 day-one X-ray (R12) + edge function `classify` (R6, R10) with `runs` table.
+  - L2 day-one X-ray (R12) + `app/functions/classify.ts` (R6, R10), tested with cassettes.
   - L3 use case 1: ledger, footer Verificado/Supuesto/No pude revisar, tiers, draft, approve, undo (R11).
   - L4 use case 2: client rules with speaker quote, date, re-confirm.
   - L5 use case 3: operations Home of exceptions inside Celia's Home.
   - L6 Mycelium brand theme: tokens and fonts from research 06 (Inter Tight / Inter / JetBrains Mono fallbacks), teal only at the contradiction moment, copy with no exclamation marks or em dashes.
 
 ## Open questions (≤5, closed)
-- Runtime LLM: Lovable AI Flash-class by default; switch to an edge function with Miguel's own Gemini key (a Lovable secret Miguel sets) if one test call costs more than 1 credit. Decided at L2.
+- Runtime LLM: Gemini Flash via `GEMINI_API_KEY` from env (free tier). Hosting (Cloudflare Pages or other) and whether to also mirror the UI in Lovable: Miguel decides at the end.
 
 ## Invariants
-- Tests never call a live LLM; only cassettes. Live calls only from the Lovable app.
+- Tests never call a live LLM; only cassettes. Live calls only from the running app.
 - Citations always come from parsed data; the LLM only classifies and words the summary.
 - At most one LLM call per run; the raw files never leave the browser, only the candidate pairs.
 - The demo works with no network: "Usar datos de ejemplo" plays the seeded ledger.
