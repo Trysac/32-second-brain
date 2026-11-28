@@ -89,6 +89,27 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - Dismiss and undo on the preview: "No es una contradicción" hides item 01 and shows Deshacer; Deshacer brings it back.
 - Not verified on the preview: the corrected sheet and `.ics` downloads (buttons present, files not downloaded; covered by tests), saving an alias, the Sheets re-read; real mic capture.
 
+## V4 build (2026-11-28)
+- App commits (main): c58b0d4 T26 oversold · 61de24c T27 overdue · 0c5fb7a T32 restock (also holds the UI wiring of T26/T27) · f0c4b0c T28 digest · 61b6d21 T29 eval set · 5e7d35b T33 xlsx worksheet pick · 4ba6517 T34 delete my data · 96e09c1 T30 + T31 together (clients, history) · a739c10 T35 responsive and keyboard · d179a10 T38 design pass · 621bf71 T36 + T37 together (PWA, share target).
+- Local checks at 621bf71: vitest 161/161 (35 files), tsc clean, eslint 0 errors (6 pre-existing warnings), `vite build` ok (manifest, sw.js and icons land in `.output/public`). Tests use cassettes and fakes only; no live LLM call.
+- Not done / caveats:
+  - T26 and T27 RED was not captured as a separate run; their UI wiring was committed with T32.
+  - T29: cassettes are hand-authored stand-ins. The live recorder `scripts/eval-record.ts` was NOT run (spends money; needs `npx tsx`, not a project dependency). Re-record is Miguel's call.
+  - T36: icons are SVG (`sizes: any`), no PNG 192/512. Chrome installs with SVG; some Android launchers prefer PNG. Offline works after one online visit (the worker caches pages and hashed assets at runtime and precaches `/` and `/onboarding`).
+  - T37: the real-phone check (share a WhatsApp export to the installed app, onboarding opens with the chat loaded) is Miguel's. Verified only in unit tests (manifest content, file picking). The share handler lives in `public/sw.js`, route `POST /compartir`, which redirects to `/onboarding?compartido=1`.
+  - T36 service worker registers only in a production build and only when `window.self === window.top`, so the Lovable preview never registers it.
+  - Lovable preview and the Lovable badge (A14) not checked; the badge needs Miguel in the Lovable settings.
+  - `.atl/` and `.claude/` stay untracked and uncommitted. `src/routeTree.gen.ts` changed only through the plugin (T30/T31 routes).
+- Strings, old → new:
+  - T32/T26/T27: the old "N promesas sin respuesta" block is replaced by the "También vi" section (promesas abiertas, pedidos vencidos, sobreventas, restock drafts). Meta text there is 13 px.
+  - T33: new "Hoja del Excel:", " (sin columnas de stock)", "La hoja X no tiene las columnas de stock. …".
+  - T34: new "Borrar mis datos"; dialog "Borra de este dispositivo tus archivos, revisiones, decisiones y apodos. No se puede deshacer."; "Sí, borrar todo"; "Cancelar".
+  - T30/T31: new nav items "Clientes" and "Historial"; page titles and empty texts; "Ver pedidos de {cliente}"; "Solo {cliente}. Ver todos".
+  - T35: new "Saltar al contenido", "Menú", "Abrir menú", "Cerrar menú".
+  - T38: header "Mycelium AI" → wordmark "Bolete en Mycelium AI" · onboarding step 1 gains the promise line and chips "contradicciones citadas", "S/ en riesgo", "borradores listos" · reglas title "¿Cómo atiendo al cliente X?" → "¿Cómo atiendo a {cliente}?" · inicio breadcrumb "Home de Celia › Operaciones" → "Mycelium › Operaciones" · "Bolete no lee tu Human OS." removed · tier "Acción reversible" → "Se puede deshacer", "Requiere aprobación explícita" → "Necesita tu aprobación" · Inicio row actions → "Escribir al proveedor / Asignar / Posponer" (supplier rows), "Reconfirmar / Asignar / Posponer" (rule rows), closed labels "Proveedor avisado" / "Reconfirmada" · Radiografía: paragraph "Hay S/ … en pedidos que pueden fallar" → KPI strip ("S/ en riesgo", contradicciones, promesas abiertas, pedidos vencidos, sobreventas), also on Inicio · item cards get a kind chip (Stock corto, Fecha, Cantidad, Precio, Dirección) and S/ at top right, "Ver borrador" primary, "No es una contradicción" quiet · downloads, digest and "Revisar pedidos en riesgo" grouped under "Llévalo contigo" · client aliases moved into a collapsed "Ajustes: apodos de clientes" · Pedidos: "Ver borrador" is now a primary button; "En riesgo: S/ x (precio de la fila N)" → "En riesgo según el precio de la fila N" (amount moved to top right); confidence radio pills → "Confianza: {label}. {one-line reason}" · dates in item summaries and the sheet citation as "vie 27/11" · Fuentes "Pendiente de carga" → "Por conectar" (dashed) · source map nodes: dashed and "Por conectar" unless uploaded; list under 768 px.
+  - T38 non-string: map nodes are centered with a wrapper (was offset), body 15 px (16 px from md), meta 13 px, disabled controls keep contrast, reveal delays off under `prefers-reduced-motion` (already present).
+- Tests updated: none needed. A grep for the changed strings found no existing assertion. New: `design-v4.test.ts` (includes a scan for em dashes, exclamation marks, "Human OS", "Home de Celia"), `pwa.test.ts`, and the T26-T35 test files.
+
 ## Open
 - Not published; hosting undecided.
 - Repo visibility: private for now.
