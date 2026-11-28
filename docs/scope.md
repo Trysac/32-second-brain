@@ -74,9 +74,9 @@ All other screens use mock data.
 
 | Need | Tool | Cost |
 |---|---|---|
-| Navigable prototype | **Lovable Pro** (hackathon code, 100 credits) | Free |
+| Navigable prototype | Vite + React placeholder in `app/` (ADR-002); final UI shell in **Lovable Pro** (hackathon code, 100 credits) per ADR-001, engine synced in | Free |
 | Brand look | Mycelium press kit (mycelium-ai.co/press) | Free |
-| Runtime LLM (contradiction call) | Lovable AI, Flash-class model; or an edge function with our own Gemini key stored as a Lovable secret (Miguel sets it) | Lovable credits, or Gemini free tier |
+| Runtime LLM (contradiction call) | Serverless function `app/functions/classify.ts` calling Gemini Flash with `GEMINI_API_KEY` from env (Miguel sets it); portable to a Lovable/Supabase edge function | Gemini free tier |
 | Voice interview (optional) | **Sol AI Plus** (participant coupon) with LATAM voice | Free, first month |
 | Mock data | Hand-written JSON for the Andina distributor, kept in this repo | Free |
 | Pitch video | Screen recording plus voice-over | Free |

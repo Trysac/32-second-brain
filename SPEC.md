@@ -35,7 +35,7 @@
 - R7 GIVEN an LLM response WHEN it fails schema validation, cites a `messageId`/`rowNo` not in the candidates, times out (20 s) or errors (incl. HTTP 402) THEN the system SHALL return the seeded ledger with `source: sample` and `fallbackReason`, and never invent a citation.
 - R8 GIVEN a valid response WHEN the ledger is built THEN every item SHALL carry both citations taken from the parsed data (not from LLM text), and any unknown fact SHALL appear in `missing` and render as `[FALTA: …]`.
 - R9 GIVEN zero candidates WHEN detection runs THEN the system SHALL make no LLM call and return an empty live result with the message "No encontré contradicciones entre este chat y esta planilla".
-- R10 GIVEN any run THEN the system SHALL produce one `RunRecord`; the edge function SHALL append it to the `runs` table (append-only) and never log chat text or keys.
+- R10 GIVEN any run THEN the system SHALL produce one `RunRecord`; the serverless function SHALL append it to `runs/runs.jsonl` (append-only; stdout in production) and never log chat text or keys.
 - R11 GIVEN a ledger item WHEN it is shown THEN the UI SHALL show its tier (gris/azul/rojo), the exact draft or change before approval, and for `azul` an "Deshacer" that restores the previous state in one tap.
 - R12 GIVEN `source: sample` WHEN shown THEN the UI SHALL label it "Datos de ejemplo" visibly.
 
