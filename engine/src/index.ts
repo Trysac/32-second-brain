@@ -4,3 +4,4 @@ export * from "./sheet";
 export * from "./candidates";
 export * from "./run";
 export * from "./schema";
+export * from "./detect";
