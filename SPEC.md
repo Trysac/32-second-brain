@@ -40,7 +40,7 @@
 
 ## Task plan (atomic, test first)
 - [ ] T0 Scaffold `engine/` (TS strict, Vitest, zod), `seed/`, `prompts/`, `scripts/sync-engine.mjs` — verify: `cd engine && npm test`
-- [ ] T1 (R1, R2) `parseChatExport` with fixtures for Android and iOS es-locale exports (multi-line, media, system, deleted, U+200E) — verify: `npm test -- chat`
+- [ ] T1 (R1, R2) `parseChatExport` with fixtures for Android and iOS es-locale exports (multi-line, media, system, deleted; strip U+200E/U+200F/U+202F; `a. m.`/`p. m.`; day-first; skip the encryption line). Media and system strings are regex lists, not fixed text; iOS fixtures stay provisional until one real Spanish export is sampled (`docs/research/06-export-format-and-brand.md`) — verify: `npm test -- chat`
 - [ ] T2 (R3, R4) `parseSheetCsv` with header aliases, `;`/`,`, quoted fields — verify: `npm test -- sheet`
 - [ ] T3 (R5) `findCandidates` with normalisation (lowercase, accents, plurals `caja/cajas`) — verify: `npm test -- candidates`
 - [ ] T4 (R6, R7, R8, R9) `detectContradictions` with a fake `LlmPort` and recorded cassettes in `engine/test/cassettes/` (valid, invalid JSON, wrong citation, timeout, 402) — verify: `npm test -- detect`
@@ -55,7 +55,7 @@
   - L3 use case 1: ledger, footer Verificado/Supuesto/No pude revisar, tiers, draft, approve, undo (R11).
   - L4 use case 2: client rules with speaker quote, date, re-confirm.
   - L5 use case 3: operations Home of exceptions inside Celia's Home.
-  - L6 Mycelium brand theme (`docs/research/06-export-format-and-brand.md`).
+  - L6 Mycelium brand theme: tokens and fonts from research 06 (Inter Tight / Inter / JetBrains Mono fallbacks), teal only at the contradiction moment, copy with no exclamation marks or em dashes.
 
 ## Open questions (≤5, closed)
 - Runtime LLM: Lovable AI Flash-class by default; switch to an edge function with Miguel's own Gemini key (a Lovable secret Miguel sets) if one test call costs more than 1 credit. Decided at L2.
