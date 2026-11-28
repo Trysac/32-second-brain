@@ -5,6 +5,7 @@ Inputs: two Gemini Deep Research reports run by Miguel on 2026-11-27 from the pr
 - `02-strategy-extraction.md`: Mycelium, competitors, differentiation.
 - `03-prep-video.md`: what Mycelium said in the prep session (Gemini video summary).
 - `04-sponsor-fit-extraction.md`: third report (2026-11-28): what Mycelium already ships, Human OS, the colony, ICP, a distributor ops day from published cases, and a redundancy check of our ideas.
+- `05-code-and-tooling-check.md`: report 04 checked against Mycelium's two public repos (2026-11-28), plus Lovable credit, AI and upload limits from its docs.
 
 **Reliability.** Nothing here was checked against primary sources. Most operational numbers come from vendors or single-firm theses. Treat them as direction, not as facts to quote in the pitch, unless the row says "official".
 
@@ -35,7 +36,7 @@ Inputs: two Gemini Deep Research reports run by Miguel on 2026-11-27 from the pr
   - This is the report's synthesis, not a survey.
 - **Privacy law.** Peru DS 016-2024-JUS, Colombia SIC Circular 002/2024 and Mexico LFPDPPP 2025 all push toward impact assessments and data minimization. Voice counts as sensitive data in Mexico.
 - **Mycelium's own stance.** "Drafts only, you send." The audit log is append-only and hash-chained, but only on hosted Team and Enterprise, not Personal (extraction 04). No per-action undo was found. Public pages show Bolete only as a one-line definition and a render in the press kit; its live or pilot status is unconfirmed (extraction 04 §4).
-- **What Mycelium already ships (extraction 04, secondhand from skill registries).** `/ingest-whatsapp` (chat threads; input format unverified), `extract-rules-from-vault` (tribal rules and SOPs), `cierre-de-llamada` (approval gate by visibility, `[MISSING: …]` instead of invented figures), `/rise` (private morning ritual). No spreadsheet ingest and no chat-versus-sheet cross-check were found.
+- **What Mycelium already ships (report 05, read from its public code).** WhatsApp via a live WhatsApp Web QR session or an MCP bridge; `/ingest-whatsapp` is private and no "Export chat" parser exists. `extract-rules-from-vault` is paid tier since v1.5.0. `cierre-de-llamada` gates by who sees a message and writes `[FALTA: …]` instead of invented figures. `check-rule-conflicts.py` compares Markdown rules only. The only undo is a developer CLI for session closes. `/rise` is a private morning ritual. No business spreadsheet ingest and no chat-versus-sheet cross-check exist. Report 04's registry-based version was wrong on four points (05 lists them).
 
 ## 3. What most teams will build (avoid)
 
@@ -65,7 +66,7 @@ Also kept from the report:
 - **Tribal rules (H4).** Captures informal rules, such as "client X only receives before 10:00" or "supplier Y gives credit if you call", with who said it and when.
 - **Calm 7:00 brief (H5).** One message a day instead of a stream of alerts. Its "USD 0 Meta fee" claim is wrong: a proactive message needs a paid template.
 
-**Redundancy check (extraction 04 §3).** H2, the contradiction ledger, is the only clean gap. H1 is new only in its sheet half and zero-IT setup. H3 is new only in impact tiers and undo. H4 overlaps `extract-rules-from-vault`; only the speaker quote, the client/product binding and expiry are new. H5 overlaps `/rise`, so it survives only as a shared exceptions view. `scope.md` revision 4 narrows each idea to its new part.
+**Redundancy check (extraction 04 §3).** H2, the contradiction ledger, is the only clean gap. H1 is new only in its sheet half and zero-IT setup. H3 is new only in impact tiers and undo. H4 overlaps `extract-rules-from-vault`; only the speaker quote, the client/product binding and expiry are new. H5 overlaps `/rise`, so it survives only as a shared exceptions view. `scope.md` revision 4 narrows each idea to its new part. Report 05 confirms all five against the code; H1 and H4 come out stronger than 04 said.
 
 ## 5. Corrections to the report
 
@@ -83,7 +84,8 @@ Also kept from the report:
 These items stay unverified, and the pitch must not depend on them:
 - Bolete's real status at Mycelium (the third report could not read the deck or screens PDFs);
 - Mycelium's pricing and ICP (sponsor-sourced only);
-- whether `/ingest-whatsapp` takes a .txt export;
+- what the private `/ingest-whatsapp` and paid `extract-rules-from-vault` do today;
+- Lovable AI's per-call price;
 - Meta's official per-country rates.
 
 There is still no first-hand diary of an ops lead: extraction 04 §4 rests on vendor case studies and two Reddit snippets.
