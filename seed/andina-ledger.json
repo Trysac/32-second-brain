@@ -1,0 +1,87 @@
+[
+  {
+    "id": "c-m11-2",
+    "kind": "stock_short",
+    "summaryEs": "El chat confirma 40 cajas de aceite vegetal 900ml para Bodega Sur y la planilla tiene 12 en stock.",
+    "chat": {
+      "messageId": "m11",
+      "lineNo": 11,
+      "quote": "Bodega Sur tiene confirmadas sus 40 cajas de aceite vegetal 900ml para mañana viernes, sin falta.",
+      "author": "Celia",
+      "ts": "2026-11-26T08:05:00"
+    },
+    "sheet": {
+      "rowNo": 2,
+      "columns": {
+        "sku": "ACE-900",
+        "producto": "Aceite Vegetal 900ml",
+        "stock": "12",
+        "cliente": "Bodega Sur",
+        "pedido": "40",
+        "fecha_entrega": "2026-11-27"
+      }
+    },
+    "confidence": "verificado",
+    "missing": [
+      "cantidad que llega el jueves"
+    ],
+    "tier": "azul",
+    "draftEs": "Hola, te confirmamos 12 cajas de aceite vegetal mañana y el resto apenas llegue el proveedor. ¿Te parece bien?"
+  },
+  {
+    "id": "c-m13-3",
+    "kind": "date_conflict",
+    "summaryEs": "Minimarket Los Pinos pidió el arroz extra antes del viernes y la planilla promete la entrega el 2026-11-30.",
+    "chat": {
+      "messageId": "m13",
+      "lineNo": 13,
+      "quote": "Necesito el arroz extra 1kg antes del viernes, por favor.",
+      "author": "Minimarket Los Pinos",
+      "ts": "2026-11-26T09:30:00"
+    },
+    "sheet": {
+      "rowNo": 3,
+      "columns": {
+        "sku": "ARR-1K",
+        "producto": "Arroz Extra 1kg",
+        "stock": "420",
+        "cliente": "Minimarket Los Pinos",
+        "pedido": "60",
+        "fecha_entrega": "2026-11-30"
+      }
+    },
+    "confidence": "verificado",
+    "missing": [],
+    "tier": "azul",
+    "draftEs": "Hola, revisamos tu pedido de arroz y la entrega figura para el lunes. ¿Podemos adelantar parte del pedido?"
+  },
+  {
+    "id": "c-m15-4",
+    "kind": "qty_mismatch",
+    "summaryEs": "En el chat se acordaron 20 cajas de detergente con Tienda Rivera y el pedido dice 30.",
+    "chat": {
+      "messageId": "m15",
+      "lineNo": 15,
+      "quote": "Con Tienda Rivera quedamos en 20 cajas de detergente\nen polvo, no 30 como dice el pedido.",
+      "author": "Celia",
+      "ts": "2026-11-26T10:10:00"
+    },
+    "sheet": {
+      "rowNo": 4,
+      "columns": {
+        "sku": "DET-3K",
+        "producto": "Detergente en Polvo 3kg",
+        "stock": "55",
+        "cliente": "Tienda Rivera",
+        "pedido": "30",
+        "fecha_entrega": "2026-11-27"
+      }
+    },
+    "confidence": "supuesto",
+    "missing": [
+      "precio unitario acordado"
+    ],
+    "tier": "rojo",
+    "draftEs": "Hola, confirmamos 20 cajas de detergente en polvo según lo acordado. Ajustaremos el pedido y la factura."
+  }
+]
