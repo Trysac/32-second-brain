@@ -139,6 +139,11 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - Renamed in Settings → General: name "Bolete Operations Agent", subdomain "bolete-operations-agent" (toasts "Proyecto renombrado" and "URL subdomain updated successfully"). Future published URL: `https://bolete-operations-agent.lovable.app`.
 - Rule: Lovable gets no editorial say. Names, copy and code come from this repo pair; check Settings → General after any Lovable chat use.
 
+## V6 Mycelium export and live analysis (2026-11-28)
+- T41/R44 live run on the preview: uploaded seed `andina-chat.txt` and `andina-stock.csv`; header "Fuente: tus archivos"; run gemini-3.8-flash, 5691 ms, 15 messages, 16 rows, 13 pairs, prompt contradiction-v1; items stock_short, qty_mismatch, date_conflict, all verificado.
+- GEMINI_API_KEY is in Lovable Secrets; the published URL picks it up only after Publicar (Miguel's go-ahead).
+- T40/R43 pushed in 8f9d589 ("Exportar a Mycelium" on /radiografia). Not yet clicked on the preview.
+
 ## Open
 - Not published; hosting undecided.
 - Repo visibility: private for now.

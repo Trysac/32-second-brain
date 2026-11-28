@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 (2026-11-28)
+- "Exportar a Mycelium" on the x-ray: downloads `bolete-mycelium-<date>.zip`, an ai-brain-starter vault (Meta/Facts per rule, Meta/Exceptions per contradiction, Meta/Decisions per approved or discarded item, CRM per client, README), each note with YAML frontmatter and provenance; built in the browser, no new dependency, no LLM call (R43).
+- Live Gemini analysis checked on the preview with the seed files: 15 messages, 16 rows, 13 pairs, 3 items in 5.7 s; the published URL needs Publicar (R44).
+
 ## 0.5.0 (2026-11-28)
 - Guided one-minute demo on the sample data: 6 steps from the x-ray to sources, started from onboarding or the sidebar, ends on onboarding to upload real files; Esc closes; not persisted; no LLM call (R42).
 
