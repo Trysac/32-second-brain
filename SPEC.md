@@ -67,8 +67,8 @@
 - R18 GIVEN a previous run's ledger WHEN a new run ends THEN the UI SHALL show new, still open and resolved items, keyed by kind + sku + client.
 - R19 GIVEN a question WHEN asked THEN the app SHALL send only locally retrieved lines and rows (≤30 messages, ≤20 rows) with prompt `ask-v1`, keep only citations that were sent, and with none answer "No lo encuentro en tus archivos."
 - Every new prompt is a versioned file (id + SHA-256) and every call logs model, tokens and latency.
-- [ ] T10 (R13) paste + Sheets link · [ ] T11 (R14) open promises · [ ] T12 (R15) money at risk · [ ] T13 (R16) WhatsApp link
-- [ ] T14 (R17) media from zip + seed demo zip (fictional TTS audio, drawn order photo) · [ ] T15 (R18) compare · [ ] T16 (R19) Ask Bolete
+- [x] T10 (R13) paste + Sheets link · [x] T11 (R14) open promises · [x] T12 (R15) money at risk · [x] T13 (R16) WhatsApp link
+- [x] T14 (R17) media from zip + seed demo zip (fictional TTS audio, drawn order photo) · [ ] T15 (R18) compare · [ ] T16 (R19) Ask Bolete
 
 ## Open questions (≤5, closed)
 - Runtime LLM: Gemini Flash via `GEMINI_API_KEY` from env (free tier). Hosting (Cloudflare Pages or other) and whether to also mirror the UI in Lovable: Miguel decides at the end.
