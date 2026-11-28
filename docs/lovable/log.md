@@ -73,6 +73,14 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - Checks: vitest 37/37, tsc OK, eslint 0 errors.
 - Lovable preview check (cd3a4bb synced): "Responder con voz" button and dictation hint present on `/onboarding`. Same seed `.xlsx` plus chat uploaded there: "Leí 15 mensajes de 6 personas, 25/11 al 27/11" and "Leí 16 productos, 7 con pedido de cliente"; live run, gemini-3.8-flash, 5.25 s, 15 messages, 16 rows, 12 pairs, prompt `contradiction-v1`; same 3 contradictions (11/2 "12", 15/4 "30", 13/3 "2026-11-30"). With a stubbed recognizer the answer box fills with the dictated text. Real mic capture still not verified.
 
+## V2 (2026-11-28)
+- App commits: f38fa0e T10 pasted table / Google Sheets link · 6e58877 T11-T13 open promises, money at risk, wa.me link · 52c3858 T14 voice notes and photos from the chat zip · bdde2bf T15 compare with the previous upload · be2eac4 T16 Ask Bolete. Local checks: 71 tests pass, tsc clean, eslint 0 errors (6 pre-existing warnings).
+- Lovable preview check, demo zip with media plus seed sheet, media reading on: 3 contradictions, S/ 531.40 at risk; item 02 cited from chat line 22, the transcribed voice note ("60 latas de leche evaporada, no 48").
+- Ask Bolete live: "¿Cuántas latas de leche pidió Bodega Sur?" answered 48 in the sheet versus 60 by chat, cited "Planilla fila 9 · Chat línea 22".
+- Compare live: re-upload with `andina-stock-day2.csv` showed "0 nuevas, 4 siguen, 1 resuelta" with the aceite ACE-900 · Bodega Sur item resolved.
+- Not verified: the photo transcript (line 23) is not cited by any item, so it does not show on the page; real mic capture.
+- V3 candidates: `docs/v3-backlog.md`.
+
 ## Open
 - Not published; hosting undecided.
 - Repo visibility: private for now.
