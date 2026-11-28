@@ -71,6 +71,7 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - Live run on the local dev server with the seed stock sheet saved as a deflated `.xlsx` (shared strings, numeric cells, date serials) plus the seed chat: "Leí 16 productos, 7 con pedido de cliente" (same as the CSV); source `live`, gemini-3.8-flash, 5.4 s, 15 messages, 16 rows, 12 pairs; same 3 contradictions (chat 11/row 2, chat 15/row 4, chat 13/row 3 with date `2026-11-30` read from a serial).
 - Construye en Público: 3 post drafts in `docs/build-in-public.md`. Miguel publishes.
 - Checks: vitest 37/37, tsc OK, eslint 0 errors.
+- Lovable preview check (cd3a4bb synced): "Responder con voz" button and dictation hint present on `/onboarding`. Same seed `.xlsx` plus chat uploaded there: "Leí 15 mensajes de 6 personas, 25/11 al 27/11" and "Leí 16 productos, 7 con pedido de cliente"; live run, gemini-3.8-flash, 5.25 s, 15 messages, 16 rows, 12 pairs, prompt `contradiction-v1`; same 3 contradictions (11/2 "12", 15/4 "30", 13/3 "2026-11-30"). With a stubbed recognizer the answer box fills with the dictated text. Real mic capture still not verified.
 
 ## Open
 - Not published; hosting undecided.
