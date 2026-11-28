@@ -106,6 +106,7 @@ export async function handleClassify(request: Request, d: ClassifyDeps): Promise
 
 /** Cloudflare Pages Functions entry. The prompt text is bundled as text; the key comes only from env. */
 import promptText from "../../prompts/contradiction-v1.md?raw";
+export { promptText };
 
 export const onRequestPost = ({ request, env }: { request: Request; env: ClassifyDeps["env"] }) =>
   handleClassify(request, {
