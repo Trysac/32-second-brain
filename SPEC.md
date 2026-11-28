@@ -106,7 +106,7 @@
 - R44 GIVEN `GEMINI_API_KEY` in Lovable Secrets WHEN the seed chat and sheet are uploaded on the preview THEN the ledger SHALL be `source: live` with run info, not sample; checked 2026-11-28 (gemini-3.8-flash, 5.7 s, 15 messages, 16 rows, 13 pairs, 3 items); the published URL picks the key up only after Publicar (Miguel).
 - R45 GIVEN a real stock sheet WHEN read THEN stock and quantities SHALL accept thousands separators (`1.200`, `1,200` = 1200; `1,5` = 1.5) and a trailing unit (`40 cajas` = 40); headers SHALL also match common names by prefix (Cod., Descripción, Stock actual, Saldo, Existencias, Disponible, Cant., Cantidad pedida, F. entrega, Fecha de entrega) without taking stock mínimo or Nº pedido; a chat line whose "author" holds quotes is a system message.
 - R46 GIVEN sample data and no live review WHEN /historial opens THEN it SHALL show 4 fictional past reviews with a falling S/ trend, labelled "Datos de ejemplo"; they are never saved and a live review replaces them.
-- [x] T39 (R42) guided demo tour · [x] T40 (R43) Mycelium vault export · [x] T41 (R44) live analysis on the preview · [ ] T42 (R45) real sheet formats · [ ] T43 (R46) sample history
+- [x] T39 (R42) guided demo tour · [x] T40 (R43) Mycelium vault export · [x] T41 (R44) live analysis on the preview · [x] T42 (R45) real sheet formats · [x] T43 (R46) sample history
 
 ## Open questions (≤5, closed)
 - Runtime LLM: Gemini Flash via `GEMINI_API_KEY` from env (free tier). Hosting (Cloudflare Pages or other) and whether to also mirror the UI in Lovable: Miguel decides at the end.

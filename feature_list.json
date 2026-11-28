@@ -25,5 +25,7 @@
   {"id": "T38", "title": "Design pass ADR-003", "verification_cmd": "app repo: timeout 90 npx vitest run && npx tsc --noEmit -p .", "passes": true},
   {"id": "T39", "title": "Guided demo tour", "verification_cmd": "app repo: timeout 90 npx vitest run src/test/tour.test.tsx", "passes": true},
   {"id": "T40", "title": "Mycelium vault export", "verification_cmd": "app repo: timeout 90 npx vitest run src/test/mycelium-export.test.ts src/test/mycelium-button.test.tsx", "passes": true},
-  {"id": "T41", "title": "Live analysis on the preview", "verification_cmd": "manual: upload seed files on the Lovable preview; header shows Fuente: tus archivos", "passes": true}
+  {"id": "T41", "title": "Live analysis on the preview", "verification_cmd": "manual: upload seed files on the Lovable preview; header shows Fuente: tus archivos", "passes": true},
+  {"id": "T42", "title": "Real sheet formats", "verification_cmd": "app repo: timeout 90 npx vitest run src/test/sheet-formats.test.ts", "passes": true},
+  {"id": "T43", "title": "Sample review history", "verification_cmd": "app repo: timeout 90 npx vitest run src/test/sample-history.test.tsx", "passes": true}
 ]

@@ -144,6 +144,12 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - GEMINI_API_KEY is in Lovable Secrets; the published URL picks it up only after Publicar (Miguel's go-ahead).
 - T40/R43 pushed in 8f9d589 ("Exportar a Mycelium" on /radiografia). Not yet clicked on the preview.
 
+## V7 real formats and sample history (2026-11-28, a141df7)
+- T42/R45 and T43/R46, RED b28d40e, GREEN f2268bb; reviewer Medium (look-alike prefix columns) fixed with RED 69ca339, GREEN a141df7. Accepted Medium: "0.250" reads as 250, as R45 asks.
+- vitest 185/185, tsc clean, eslint 0 errors (6 warnings), vite build OK; diff-reviewer PASS.
+- Preview (Chrome, desktop width): "Reiniciar demo", tour runs on /radiografia (S/ 739.00, 3 contradictions). "Exportar a Mycelium" checked by intercepting the blob, no download: bolete-mycelium-2026-11-28.zip, application/zip, 9257 bytes, 12 .md entries. /historial with sample data: note, 4 entries (S/ 4,820 to S/ 2,040), trend svg, no sideways scroll; a saved live review hides the sample.
+- Not verified: 375 px and offline/PWA. The built-in browser preview redirects to the Lovable login (not signed in); the build is cloudflare-module, so node and vite preview cannot serve it and wrangler is not installed. Check both on the published URL after Publicar.
+
 ## Open
 - Not published; hosting undecided.
 - Repo visibility: private for now.

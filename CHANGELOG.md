@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0 (2026-11-28)
+- Sheets in real formats: accents and punctuation in headers, prefix matches (Cód., Saldo, Cant., F. entrega), thousands separators (1.200, "1,200", 2.500,50), trailing units (40 cajas); look-alike columns (client code, minimum quantity, delivered) are skipped. Chat lines with quotes in the author part are system messages (R45).
+- /historial shows 4 sample reviews with a falling S/ trend when sample data is on and nothing is saved; never stored (R46).
+
 ## 0.6.0 (2026-11-28)
 - "Exportar a Mycelium" on the x-ray: downloads `bolete-mycelium-<date>.zip`, an ai-brain-starter vault (Meta/Facts per rule, Meta/Exceptions per contradiction, Meta/Decisions per approved or discarded item, CRM per client, README), each note with YAML frontmatter and provenance; built in the browser, no new dependency, no LLM call (R43).
 - Live Gemini analysis checked on the preview with the seed files: 15 messages, 16 rows, 13 pairs, 3 items in 5.7 s; the published URL needs Publicar (R44).
