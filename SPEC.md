@@ -100,12 +100,13 @@
 - R40 GIVEN the installed app on Android WHEN a chat .txt or .zip is shared to Bolete THEN the manifest `share_target` SHALL open onboarding with that file loaded; real-phone check is Miguel's.
 - R41 GIVEN any screen THEN it SHALL follow ADR-003 (one primary action per screen, money and citations first, plain Spanish for an ops lead, brand tokens); every string change is listed in the build log.
 - [ ] T26 (R29) oversold · [ ] T27 (R30) overdue · [ ] T28 (R31) daily digest · [ ] T29 (R32) eval set + baseline
-- [ ] T30 (R33) clients · [ ] T31 (R34) history · [ ] T32 (R35) restock · [ ] T33 (R36) worksheet pick · [ ] T34 (R37) delete data
-- [ ] T35 (R38) responsive + keyboard · [ ] T36 (R39) PWA · [ ] T37 (R40) share target · [ ] T38 (R41) design pass
+- [ ] T30 (R33) clients · [ ] T31 (R34) history · [ ] T32 (R35) restock · [ ] T33 (R36) worksheet pick · [ ] T34 (R37) delete data · [ ] T35 (R38) responsive + keyboard · [ ] T36 (R39) PWA · [ ] T37 (R40) share target · [ ] T38 (R41) design pass
 
-## v5 (2026-11-28; app repo, test first)
+## v5 and v6 (2026-11-28; app repo, test first)
 - R42 GIVEN onboarding step 1 or the sidebar WHEN "Ver demo de 1 minuto" THEN the app SHALL load the sample data and walk 6 steps (Radiografía, citations, Pedidos, Inicio, Reglas, Fuentes) in a panel with "Paso n de 6", Anterior, Siguiente and Salir (Esc), navigating per step; ≤170 words in all, no exclamation marks or em dashes; the last step opens onboarding to upload real files; no LLM call; the tour is not persisted.
-- [x] T39 (R42) guided demo tour
+- R43 GIVEN a review (sample or live) WHEN "Exportar a Mycelium" THEN the app SHALL download `bolete-mycelium-<fecha>.zip`, a store-only zip built in the browser (no new dependency, no LLM call) holding an ai-brain-starter vault: `Meta/Facts/` one `type: fact` per client rule (provenance whatsapp, `last_verified` = said on, `freshness_days` 60), `Meta/Exceptions/` one `type: exception` per contradiction (chat line and sheet row as provenance, confidence), `Meta/Decisions/` one `type: decision` per approved or discarded item, `CRM/` one card per client, and `README.md`; every note has YAML frontmatter and keeps its citation.
+- R44 GIVEN `GEMINI_API_KEY` in Lovable Secrets WHEN the seed chat and sheet are uploaded on the preview THEN the ledger SHALL be `source: live` with run info, not sample; checked 2026-11-28 (gemini-3.8-flash, 5.7 s, 15 messages, 16 rows, 13 pairs, 3 items); the published URL picks the key up only after Publicar (Miguel).
+- [x] T39 (R42) guided demo tour · [ ] T40 (R43) Mycelium vault export · [x] T41 (R44) live analysis on the preview
 
 ## Open questions (≤5, closed)
 - Runtime LLM: Gemini Flash via `GEMINI_API_KEY` from env (free tier). Hosting (Cloudflare Pages or other) and whether to also mirror the UI in Lovable: Miguel decides at the end.
