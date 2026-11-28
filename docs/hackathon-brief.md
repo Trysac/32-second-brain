@@ -75,8 +75,10 @@ Stacks on top of any challenge; no form. Post on LinkedIn, X, Instagram or TikTo
 | Benefit | Finding | Source |
 |---|---|---|
 | Google Cloud "up to USD 300" | HackRadar links to a YouTube tutorial on the **standard new-customer Free Trial** (USD 300, 91 days). This is not a hackathon coupon. You qualify only if you were **never a paying Google Cloud, Maps Platform or Firebase customer** and **never signed up for the trial before**. So it is not additional to a trial an account already has or had. | [S4], [S8] |
-| Lovable Pro 1 | Code `<participant code>` for Pro 1 (100 credits, monthly). The discount amount is **not published**. Pro lists at about USD 25 a month (third-party 2026 sources, unverified). The real amount shows only at checkout, which is Miguel's action. | [S4] |
-| Sol AI Plus | Coupon `<participant coupon>`: 100% off the first month; one per account; redeem by 28 Feb 2027. The Plus list price was not found. | [S4], [S9] |
+| Lovable Pro 1 | Code `<participant code>` for Pro 1 (100 credits, monthly). HackRadar does not publish the amount. **Miguel confirmed on 2026-11-27** that it covers the full Pro plan (USD 25, 100 credits) at no cost. | [S4] |
+| Sol AI Plus | Coupon `<participant coupon>`: 100% off the first month; one per account; redeem by 28 Feb 2027 at https://buildsol.ai/billing (link from HackRadar `/recursos`). The Plus list price was not found. | [S4], [S9] |
+
+**Tool rule.** Lovable Pro and Sol AI Plus are the only paid tools the hackathon gives us. Everything else uses free tiers.
 
 **Sol AI.** A "sovereign AI" for Latin America by Routed Labs. It offers text-to-speech with LATAM accents (USD 10 per 1M characters), voice cloning, speech-to-text, and translation to and from Quechua, Aymara, Guaraní and Portuguese. It has an API, SDKs and a Studio. The free tier gives 10,000 voice credits a month; paid plans start at USD 2 a month. Possible use here: a voice onboarding interview, or support for WhatsApp audio. [S9]
 
