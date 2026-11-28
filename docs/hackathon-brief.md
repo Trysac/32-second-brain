@@ -95,7 +95,7 @@ Stacks on top of any challenge; no form. Post on LinkedIn, X, Instagram or TikTo
 - AI Brain Starter for a demo on real data.
 - Google Cloud only if something must run outside Lovable hosting.
 
-**Area: Operations (recommended).**
+**Area: Operations. Miguel approved it on 2026-11-27.**
 - *Challenge impact (30%).* Bolete is the only agent with no screen and no case, so this fills a real gap in Mycelium's product. The example company is a distributor, which runs on operations: orders, suppliers, deliveries and WhatsApp.
 - *Innovation (20%).* Other contestants will likely pick sales and finance. Operations knowledge lives in chats and in people's heads, which suits a company memory.
 - *Implementation viability (20%).* Mycelium can use it right away, because it extends an agent it already has.
