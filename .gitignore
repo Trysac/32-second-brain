@@ -1,0 +1,9 @@
+/.claude/*
+!/.claude/settings.json
+!/.claude/agents/
+!/.claude/rules/
+.claude/worktrees/
+.claude/tmp/
+HANDOFF.md
+CLAUDE.local.md
+.claude/settings.local.json
