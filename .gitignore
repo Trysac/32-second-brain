@@ -7,3 +7,10 @@
 HANDOFF.md
 CLAUDE.local.md
 .claude/settings.local.json
+node_modules/
+dist/
+.claude/.tdd-green
+.dev.vars
+.env
+.env.*
+runs/*.jsonl
