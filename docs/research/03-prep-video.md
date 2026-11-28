@@ -1,6 +1,6 @@
 # Mycelium prep session: what the sponsor said
 
-Source: the Mycelium prep session video, https://www.youtube.com/live/XYckvsbDCeY. Gemini's video summarizer answered 3 questions on 2026-11-27, and Miguel supplied the answers. The timestamps are Gemini's. Nobody has re-checked them against the video. The speaker is Nelly Ortiz, Mycelium co-founder.
+Source: the Mycelium prep session video, https://www.youtube.com/live/XYckvsbDCeY. Gemini's video summarizer answered 3 questions on 2026-11-27, and Miguel supplied the answers. The timestamps are Gemini's. Nobody has re-checked them against the video. The speaker is Nelly Ortiz, Mycelium co-founder. The summary spells the guide "Miko"; Mycelium's site and press kit write **Myko**, which the other docs use.
 
 This is the most direct evidence we have about what the jury wants. It outranks reports 1 and 2.
 
