@@ -1,0 +1,69 @@
+# SPEC: bolete-contradiction-ledger
+
+## Goal / Why
+- Rosa uploads a WhatsApp chat export (.txt) plus a stock CSV. Bolete returns at most 3 contradictions on day one, each citing the chat line and the sheet row, plus a navigable prototype for onboarding and use cases 1–3 (`docs/scope.md` rev 5).
+- The chat-versus-sheet cross-check is the one part Mycelium has no counterpart for (`docs/research/05-code-and-tooling-check.md`, 4b). It must run for real, and the demo must never depend on it working.
+
+## Out of Scope
+- Live WhatsApp, Gmail, Sheets or ERP connections; authentication; mobile apps; other Mycelium areas.
+- `.xlsx` input (optional stretch, after T9); voice-note transcription.
+- Real sends: every "send" is a draft that the user copies.
+
+## Architecture (ADR-001)
+- `engine/`: a pure TypeScript core (no React, no network, no DOM), tested with Vitest in this repo. Hexagonal: domain + `LlmPort`.
+- The Lovable app is the UI shell and the adapter. It copies `engine/src` in as `src/engine/` with `scripts/sync-engine.mjs` and implements `LlmPort` in one edge function.
+- `seed/`: fictional Distribuidora Andina data, shared by tests, the fallback and the mock screens.
+
+## Interface Contracts
+- `parseChatExport(text: string)` → `ChatMessage[]` {`id`, `lineNo`, `ts` (ISO, local), `author`, `text`, `kind`: `text|media|system|deleted`} / throws `ChatFormatError` when no line matches a known format.
+- `parseSheetCsv(text: string)` → `SheetRow[]` {`rowNo` (1-based, header = 1), `sku`, `product`, `stock`, `client?`, `ordered?`, `promisedDate?`, `raw`} / throws `SheetFormatError` {`missing`: string[]} when `sku`/`product` and `stock` are not found.
+- `findCandidates(msgs, rows, opts)` → `CandidatePair[]` {`messageId`, `rowNo`, `matchedOn`: `sku|product|client`}, capped at `opts.max` (default 40), newest messages first.
+- `LlmPort.classify(req: ClassifyRequest)` → `Promise<ClassifyResponse>`; request = {`promptId`, `promptHash`, `pairs`}; response = raw JSON text + `usage` {`model`, `tokensIn`, `tokensOut`, `latencyMs`, `costUsd?`}.
+- `detectContradictions(pairs, msgs, rows, llm, fallback)` → `Promise<LedgerResult>` {`source`: `live|sample`, `items`: `Contradiction[]` (≤3 shown, rest kept), `run`: `RunRecord`}.
+- `Contradiction` {`id`, `kind`: `stock_short|date_conflict|qty_mismatch|other`, `summaryEs`, `chat` {`messageId`, `lineNo`, `quote`, `author`, `ts`}, `sheet` {`rowNo`, `columns`: Record<string,string>}, `confidence`: `verificado|supuesto|no_pude_revisar`, `missing`: string[], `tier`: `gris|azul|rojo`, `draftEs?`}.
+- `RunRecord` {`runId`, `startedAt`, `promptId`, `promptHash`, `model`, `temperature` (0), `tokensIn`, `tokensOut`, `costUsd|null`, `latencyMs`, `source`, `fallbackReason?`}.
+- Prompt file: `prompts/contradiction-v1.md`; id `contradiction-v1`, hash = SHA-256 of the file bytes.
+
+## Requirements
+- R1 GIVEN an Android or iOS export in a Spanish locale WHEN parsed THEN the system SHALL return one message per entry, join continuation lines into the previous message, tag media placeholders, system lines and deleted messages by `kind`, and keep the source `lineNo` of the first line.
+- R2 GIVEN text with no recognisable line WHEN parsed THEN the system MUST throw `ChatFormatError` and the UI SHALL say which formats are accepted.
+- R3 GIVEN a CSV with Spanish or English headers (`sku|código`, `producto|product`, `stock|existencias`, `cliente`, `pedido|cantidad`, `fecha_entrega`), comma or semicolon separated, WHEN parsed THEN the system SHALL map them case- and accent-insensitively and keep `rowNo` as the spreadsheet row.
+- R4 GIVEN a CSV missing the required columns WHEN parsed THEN the system MUST throw `SheetFormatError` listing them.
+- R5 GIVEN messages and rows WHEN candidates are built THEN the system SHALL pair only messages that name a row's SKU, product (normalised token match) or client, skip `system`/`media`/`deleted`, and never exceed `max`.
+- R6 GIVEN candidates WHEN detection runs THEN the system SHALL make exactly one `LlmPort.classify` call, at temperature 0, with the versioned prompt id and hash.
+- R7 GIVEN an LLM response WHEN it fails schema validation, cites a `messageId`/`rowNo` not in the candidates, times out (20 s) or errors (incl. HTTP 402) THEN the system SHALL return the seeded ledger with `source: sample` and `fallbackReason`, and never invent a citation.
+- R8 GIVEN a valid response WHEN the ledger is built THEN every item SHALL carry both citations taken from the parsed data (not from LLM text), and any unknown fact SHALL appear in `missing` and render as `[FALTA: …]`.
+- R9 GIVEN zero candidates WHEN detection runs THEN the system SHALL make no LLM call and return an empty live result with the message "No encontré contradicciones entre este chat y esta planilla".
+- R10 GIVEN any run THEN the system SHALL produce one `RunRecord`; the edge function SHALL append it to the `runs` table (append-only) and never log chat text or keys.
+- R11 GIVEN a ledger item WHEN it is shown THEN the UI SHALL show its tier (gris/azul/rojo), the exact draft or change before approval, and for `azul` an "Deshacer" that restores the previous state in one tap.
+- R12 GIVEN `source: sample` WHEN shown THEN the UI SHALL label it "Datos de ejemplo" visibly.
+
+## Task plan (atomic, test first)
+- [ ] T0 Scaffold `engine/` (TS strict, Vitest, zod), `seed/`, `prompts/`, `scripts/sync-engine.mjs` — verify: `cd engine && npm test`
+- [ ] T1 (R1, R2) `parseChatExport` with fixtures for Android and iOS es-locale exports (multi-line, media, system, deleted, U+200E) — verify: `npm test -- chat`
+- [ ] T2 (R3, R4) `parseSheetCsv` with header aliases, `;`/`,`, quoted fields — verify: `npm test -- sheet`
+- [ ] T3 (R5) `findCandidates` with normalisation (lowercase, accents, plurals `caja/cajas`) — verify: `npm test -- candidates`
+- [ ] T4 (R6, R7, R8, R9) `detectContradictions` with a fake `LlmPort` and recorded cassettes in `engine/test/cassettes/` (valid, invalid JSON, wrong citation, timeout, 402) — verify: `npm test -- detect`
+- [ ] T5 (R10) `RunRecord` builder + prompt hash — verify: `npm test -- run`
+- [ ] T6 Seed: `seed/andina-chat.txt`, `seed/andina-stock.csv`, `seed/andina-ledger.json` (the 3 day-one contradictions from scope §3.A.4); a test proves the seeded ledger is what the engine yields from the seed with the valid cassette — verify: `npm test -- seed`
+- [ ] T7 `prompts/contradiction-v1.md`: Spanish output, JSON schema, the citation rule, `[FALTA]` rule — verify: `npm test -- prompt` (file exists, hash stable, schema example parses)
+- [ ] T8 `engine/README` + root README flows/architecture section — verify: `npm test`
+- [ ] T9 (optional) `.xlsx` via SheetJS behind the same `SheetRow` contract
+- Lovable (UI, checked by screenshot against `docs/scope.md` §3 and §6, no unit tests):
+  - L1 onboarding: Myko's 3 questions, the upload (chat + CSV, plus a "Usar datos de ejemplo" button), the "never asks for" list, the source map.
+  - L2 day-one X-ray (R12) + edge function `classify` (R6, R10) with `runs` table.
+  - L3 use case 1: ledger, footer Verificado/Supuesto/No pude revisar, tiers, draft, approve, undo (R11).
+  - L4 use case 2: client rules with speaker quote, date, re-confirm.
+  - L5 use case 3: operations Home of exceptions inside Celia's Home.
+  - L6 Mycelium brand theme (`docs/research/06-export-format-and-brand.md`).
+
+## Open questions (≤5, closed)
+- Runtime LLM: Lovable AI Flash-class by default; switch to an edge function with Miguel's own Gemini key (a Lovable secret Miguel sets) if one test call costs more than 1 credit. Decided at L2.
+
+## Invariants
+- Tests never call a live LLM; only cassettes. Live calls only from the Lovable app.
+- Citations always come from parsed data; the LLM only classifies and words the summary.
+- At most one LLM call per run; the raw files never leave the browser, only the candidate pairs.
+- The demo works with no network: "Usar datos de ejemplo" plays the seeded ledger.
+- No keys, local paths, usernames or emails in the repo; `runs` and cassettes are append-only.
+- Every screen states its source, that actions wait for approval, and that the memory belongs to the company.
