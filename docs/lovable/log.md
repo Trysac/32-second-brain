@@ -110,6 +110,15 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
   - T38 non-string: map nodes are centered with a wrapper (was offset), body 15 px (16 px from md), meta 13 px, disabled controls keep contrast, reveal delays off under `prefers-reduced-motion` (already present).
 - Tests updated: none needed. A grep for the changed strings found no existing assertion. New: `design-v4.test.ts` (includes a scan for em dashes, exclamation marks, "Human OS", "Home de Celia"), `pwa.test.ts`, and the T26-T35 test files.
 
+## V4 preview check (2026-11-28, synced 9d10df4)
+- Review fix 523a95c: the service worker now registers when `load` already fired (diff-reviewer Medium); regression test `pwa-register.test.ts`.
+- Preview fixes, test-first in `responsive.test.tsx`: 1c98077 Inicio "Contradicciones de hoy" wrote "2026-11-30" (now "lun 30/11" via `spanishDates`); onboarding header and step names wrapped/hidden under 640 px. 9d10df4 the answer input had no `min-w-0` and pushed "Enviar" off a 375 px screen.
+- Measured at 375 px (same-origin iframe; the Chrome window would not resize that small): every shell route and `/onboarding` step 1 scrollWidth 360, no sideways scroll; each shell route has the "Abrir menú" button. Onboarding steps 2-3 not measured at 375 px.
+- Checked on the preview: R41 wording, Inicio supplier rows "Escribir al proveedor / Asignar / Posponer", Clientes sorted by S/, Reglas dynamic title, Fuentes "Por conectar", skip link, "Borrar mis datos" present.
+- Local checks at 9d10df4: vitest 164/164, tsc clean, eslint 0 errors (6 pre-existing warnings).
+- Weak spot, not changed: `/historial` is empty with sample data (history records live reviews only).
+- Still Miguel's: downloads, saving an alias, the Sheets re-read, mic capture, real-phone share target, the Lovable badge (A14), publish.
+
 ## Open
 - Not published; hosting undecided.
 - Repo visibility: private for now.
