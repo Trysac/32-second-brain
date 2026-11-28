@@ -1,0 +1,4 @@
+[2026-11-26, 16:20:05] Ana: hola
+[2026-11-26, 16:21:10] Ana: <attached: 0001-PHOTO.jpg>
+segunda línea
+[2026-11-26, 16:22:00] Luis: ok
