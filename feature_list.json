@@ -1,0 +1,12 @@
+[
+  {"id": "T0", "title": "Scaffold workspace", "verification_cmd": "just verify", "passes": true},
+  {"id": "T1", "title": "parseChatExport", "verification_cmd": "just test (engine chat)", "passes": true},
+  {"id": "T2", "title": "parseSheetCsv", "verification_cmd": "just test (engine sheet)", "passes": true},
+  {"id": "T3", "title": "findCandidates", "verification_cmd": "just test (engine candidates)", "passes": true},
+  {"id": "T4", "title": "detectContradictions", "verification_cmd": "just test (engine detect)", "passes": true},
+  {"id": "T5", "title": "RunRecord and prompt hash", "verification_cmd": "just test (engine run)", "passes": true},
+  {"id": "T6", "title": "Seed ledger", "verification_cmd": "just test (engine seed)", "passes": true},
+  {"id": "T7", "title": "Prompt file", "verification_cmd": "just test (engine prompt)", "passes": true},
+  {"id": "T8", "title": "READMEs", "verification_cmd": "just verify", "passes": true},
+  {"id": "L1-L6", "title": "UI, classify function, theme", "verification_cmd": "just verify", "passes": true}
+]
