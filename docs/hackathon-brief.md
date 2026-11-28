@@ -62,7 +62,46 @@ Source: HackRadar `/recursos/segundo-cerebro` [S5]. Owner: **Mycelium** (correct
 
 Stacks on top of any challenge; no form. Post on LinkedIn, X, Instagram or TikTok, tag 30X and Makers (@makers_fellowship), use #Hackathon30X, and send each post link to the WhatsApp group from kickoff until Tue 1 Dec. Posts not sent to the group do not count. Judged on consistency over the weekend, content that helps others understand the build, format creativity and community conversation.
 
-## 5. Sources
+## 5. Mycelium PDFs (deck + product screens), read 2026-11-27 [S7]
+
+- **Product.** An AI operating system for SME (mipyme) leaders with three parts: *Cerebro empresarial* (company memory), *Human OS* (the people layer) and *La colonia* (a set of agents nicknamed "honguitos").
+- **Promises.** Answers cite their source; works with several AI providers; the company owns its memory; agents need human approval before they act.
+- **Areas already shown.** Sales, finance, HR, legal and marketing (marketing has a full case, the "Spore" agent).
+- **Gaps.** Operations has an agent (Bolete) but **no screen and no case** in either PDF. **Neither PDF shows an onboarding screen.** Engineering fits the target user poorly, because a typical mipyme has no tech team.
+- **Capture limits.** Pages 17–18 of the deck look image-only, so their text was not captured. The screens PDF has vertical-text artifacts but is readable.
+
+## 6. Benefits checked (read 2026-11-27)
+
+| Benefit | Finding | Source |
+|---|---|---|
+| Google Cloud "up to USD 300" | HackRadar links to a YouTube tutorial on the **standard new-customer Free Trial** (USD 300, 91 days). This is not a hackathon coupon. You qualify only if you were **never a paying Google Cloud, Maps Platform or Firebase customer** and **never signed up for the trial before**. So it is not additional to a trial an account already has or had. | [S4], [S8] |
+| Lovable Pro 1 | Code `<participant code>` for Pro 1 (100 credits, monthly). The discount amount is **not published**. Pro lists at about USD 25 a month (third-party 2026 sources, unverified). The real amount shows only at checkout, which is Miguel's action. | [S4] |
+| Sol AI Plus | Coupon `<participant coupon>`: 100% off the first month; one per account; redeem by 28 Feb 2027. The Plus list price was not found. | [S4], [S9] |
+
+**Sol AI.** A "sovereign AI" for Latin America by Routed Labs. It offers text-to-speech with LATAM accents (USD 10 per 1M characters), voice cloning, speech-to-text, and translation to and from Quechua, Aymara, Guaraní and Portuguese. It has an API, SDKs and a Studio. The free tier gives 10,000 voice credits a month; paid plans start at USD 2 a month. Possible use here: a voice onboarding interview, or support for WhatsApp audio. [S9]
+
+**AI Brain Starter ("primeros pasos").** An open-source local second brain for Claude Code: an Obsidian vault plus skill packs. [S10]
+- Rituals: `/journal`, `/rise`, `/sunday-review`.
+- Ingestion: `/ingest-gmail`, `/ingest-notion`, `/ingest-whatsapp`.
+- Needs a paid Claude plan. On Windows it needs Git for Windows, and 7 optional packs are not ported.
+- It is the open base that Mycelium uses internally, so it fits a demo on real data.
+
+## 7. Tools and area (proposal, awaiting Miguel)
+
+**Tools.** The core is a prototype in Lovable (with the discount) or Figma, plus the Mycelium brand kit (mycelium-ai.co/press). Optional extras:
+- Sol for the voice onboarding interview.
+- AI Brain Starter for a demo on real data.
+- Google Cloud only if something must run outside Lovable hosting.
+
+**Area: Operations (recommended).**
+- *Challenge impact (30%).* Bolete is the only agent with no screen and no case, so this fills a real gap in Mycelium's product. The example company is a distributor, which runs on operations: orders, suppliers, deliveries and WhatsApp.
+- *Innovation (20%).* Other contestants will likely pick sales and finance. Operations knowledge lives in chats and in people's heads, which suits a company memory.
+- *Implementation viability (20%).* Mycelium can use it right away, because it extends an agent it already has.
+- *Market gap.* Glean, Notion AI and Guru target office knowledge workers rather than operations at LATAM SMEs. This is reasoning, **not verified**.
+- *Others.* Marketing is already shown (Spore). Engineering does not match the target user.
+- Onboarding is missing from both PDFs, so it is the core deliverable in any area.
+
+## 8. Sources
 
 - [S1] 30X Hackathon official site — https://hackathon.30x.com/ — read 2026-11-27 (page shows "27 al 29 de noviembre // LATAM", no publish date).
 - [S2] 30X "AI Second Brain" course — https://30x.com/ai-second-brain — read 2026-11-27 (page dated Nov 27, 2026).
@@ -70,4 +109,8 @@ Stacks on top of any challenge; no form. Post on LinkedIn, X, Instagram or TikTo
 - [S4] 30X HackRadar (participant app) — "Equipos" screenshot supplied by Miguel (2026-11-27 21:28), then `/`, `/team/project`, `/agenda`, `/recursos`, `/mentors` read in Miguel's browser, 2026-11-27.
 - [S5] HackRadar `/recursos/segundo-cerebro` — read 2026-11-27.
 - [S6] HackRadar `/recursos/build-in-public` — read 2026-11-27.
+- [S7] Mycelium deck PDF and product screens PDF (Google Drive links from [S5]) — read 2026-11-27.
+- [S8] Google Cloud "Free features and trial offer" — https://docs.cloud.google.com/free/docs/free-cloud-features?hl=es — read 2026-11-27.
+- [S9] Sol AI — https://buildsol.ai — read 2026-11-27.
+- [S10] AI Brain Starter — https://mycelium-ai.co/es/primeros-pasos and https://github.com/mycelium-hq/ai-brain-starter — read 2026-11-27.
 - Event flyer (image supplied by Miguel): 27–29 Nov 2026, virtual for all LATAM, hubs to be announced, "Hackathons 30X × Makers".
