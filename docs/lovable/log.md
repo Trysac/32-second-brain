@@ -29,7 +29,13 @@
 - Onboarding with two uploaded files parses them in the browser, sends only candidate pairs, and maps the result to the UI items. A `.zip`, unreadable files or any LLM failure fall back to the seeded ledger with "No pude revisar tus archivos esta vez. Te muestro datos de ejemplo."
 - Checks: tsc OK, vitest 15/15, build OK, server code absent from the client bundle. Preview: fictional files uploaded, the server function was reached and fell back because no key is set locally.
 
+## Live run (2026-11-28, Lovable preview, fictional files)
+- `GEMINI_API_KEY` set in Lovable by the owner.
+- First run: `http_404`. `gemini-2.5-flash` is closed to new keys. Fix: default model `gemini-3.8-flash` (commit 1db89ef).
+- Second run: aborted at 20 s. Fix: `thinkingLevel: "low"`, server timeout 28 s, engine timeout 30 s (commit b82d99c).
+- Third run: 4.2 s, source live, 3 of 3 contradictions found (stock_short chat 1/row 2, qty_mismatch chat 3/row 4, date_conflict chat 2/row 3), conflict values correct, no sample badge.
+- The same model and thinking fix went to `app/functions/classify.ts` here; app tests 20/20, typecheck OK.
+
 ## Open
-- Set the Lovable secret `GEMINI_API_KEY` (owner only); until then every upload shows sample data.
 - Not published; hosting undecided.
 - Repo visibility: private for now.

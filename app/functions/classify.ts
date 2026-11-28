@@ -11,7 +11,7 @@ export interface ClassifyDeps {
   timeoutMs?: number;
 }
 
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-3.8-flash";
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
@@ -68,7 +68,11 @@ export async function handleClassify(request: Request, d: ClassifyDeps): Promise
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: d.prompt }] },
           contents: [{ role: "user", parts: [{ text: JSON.stringify({ pairs: body.pairs }) }] }],
-          generationConfig: { temperature: 0, responseMimeType: "application/json" },
+          generationConfig: {
+            temperature: 0,
+            responseMimeType: "application/json",
+            thinkingConfig: { thinkingLevel: "low" },
+          },
         }),
         signal: AbortSignal.timeout(d.timeoutMs ?? 20_000),
       },
