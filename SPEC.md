@@ -103,6 +103,10 @@
 - [ ] T30 (R33) clients · [ ] T31 (R34) history · [ ] T32 (R35) restock · [ ] T33 (R36) worksheet pick · [ ] T34 (R37) delete data
 - [ ] T35 (R38) responsive + keyboard · [ ] T36 (R39) PWA · [ ] T37 (R40) share target · [ ] T38 (R41) design pass
 
+## v5 (2026-11-28; app repo, test first)
+- R42 GIVEN onboarding step 1 or the sidebar WHEN "Ver demo de 1 minuto" THEN the app SHALL load the sample data and walk 6 steps (Radiografía, citations, Pedidos, Inicio, Reglas, Fuentes) in a panel with "Paso n de 6", Anterior, Siguiente and Salir (Esc), navigating per step; ≤170 words in all, no exclamation marks or em dashes; the last step opens onboarding to upload real files; no LLM call; the tour is not persisted.
+- [x] T39 (R42) guided demo tour
+
 ## Open questions (≤5, closed)
 - Runtime LLM: Gemini Flash via `GEMINI_API_KEY` from env (free tier). Hosting (Cloudflare Pages or other) and whether to also mirror the UI in Lovable: Miguel decides at the end.
 

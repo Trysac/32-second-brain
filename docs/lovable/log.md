@@ -125,6 +125,14 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - Evidence the build is fine: `npx vite build` in 32-bolete-ui exits 0 (main 9d10df4), and the preview serves 9d10df4 ("Vista previa activa").
 - Rule: judge Lovable card status from a screenshot or computed opacity, never from page text.
 
+## V5 guided demo tour (2026-11-28, synced 6c1549e)
+- T39/R42, test-first (`src/test/tour.test.tsx`, RED then GREEN). New `src/lib/tour.ts` (6 steps), `src/components/Tour.tsx` (`TourPanel`, `TourStartButton`), transient `tourStep` in `app-state.ts` (reset on read, never saved).
+- Strings: "Ver demo de 1 minuto", "Paso n de 6", "Anterior", "Siguiente", "Salir", "Subir mis archivos"; step titles "Lo que te puede costar hoy", "Cada contradicción trae su prueba", "Bolete redacta, tú decides", "Tu mañana en una pantalla", "Lo que sabe el equipo queda escrito", "Tus archivos, tu memoria" (about 130 words in all).
+- Local checks: vitest 167/167, tsc clean, eslint 0 errors (6 pre-existing warnings), vite build OK. diff-reviewer PASS; its note: starting the tour replaces loaded files with the sample without a warning (as R42 asks).
+- Preview walk: steps 1-6 on /radiografia, /radiografia, /pedidos, /inicio, /reglas, /fuentes; "Subir mis archivos" lands on /onboarding with the panel gone. At 375 px (same-origin iframe) the panel is a full-width bottom sheet, 204 px tall, scrollWidth 358, no sideways scroll.
+- Sync lag: the preview kept the old build for several minutes after the push, until the editor was reloaded. Unregistering the service worker did not help; the server HTML itself was old. Rule: if the preview looks stale, reload the editor and look for the new "Pushed from GitHub" card before debugging.
+- Not checked: Esc on the preview (covered by the test only).
+
 ## Open
 - Not published; hosting undecided.
 - Repo visibility: private for now.

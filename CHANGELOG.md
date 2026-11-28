@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 (2026-11-28)
+- Guided one-minute demo on the sample data: 6 steps from the x-ray to sources, started from onboarding or the sidebar, ends on onboarding to upload real files; Esc closes; not persisted; no LLM call (R42).
+
 ## 0.4.0 (2026-11-28)
 - Oversold SKUs and overdue deliveries, deterministic, outside the 3-item limit (R29, R30).
 - Daily WhatsApp digest, shown before opening `wa.me` (R31). Eval set with precision/recall per prompt version over cassettes, baseline gate, capped live re-record script (R32).
