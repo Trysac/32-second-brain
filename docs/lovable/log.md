@@ -81,6 +81,12 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - Not verified: the photo transcript (line 23) is not cited by any item, so it does not show on the page; real mic capture.
 - V3 candidates: `docs/v3-backlog.md`.
 
+## V3 (2026-11-28)
+- App commits: 189bb80 T17-T22 corrected sheet, `.ics` reminders, dismiss with undo, transcripts listed, cost and time, re-read the Sheets link · 88b14c7 T23 client aliases · 869af94 T24 `price_mismatch` / `address_mismatch` with prompt `contradiction-v2` (chosen only when the sheet has a price or address column; v1 unchanged) · 3f81cf8 T25 several chat exports per review, citations name the chat file.
+- Local checks: vitest 98/98, tsc clean, eslint 0 errors (6 pre-existing warnings). Tests use cassettes only.
+- Cost line pricing source: Gemini Developer API pricing page, gemini-3.8-flash introductory rate until 2026-12-31.
+- Not verified yet: Lovable preview run of V3 (preview asks for a lovable.dev sign-in); real mic capture.
+
 ## Open
 - Not published; hosting undecided.
 - Repo visibility: private for now.

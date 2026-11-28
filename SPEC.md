@@ -80,9 +80,9 @@
 - R26 GIVEN aliases ("Sur" = "Bodega Sur") WHEN candidates are found THEN a message SHALL match a row when its text or its author names the row's client or an alias; aliases are persisted and editable.
 - R27 GIVEN a `precio` or `direccion` column WHEN chat and sheet disagree THEN detection SHALL also report `price_mismatch` and `address_mismatch` with prompt `contradiction-v2`; money at risk for price = |chat − planilla| × pedido; `contradiction-v1` and its cassettes stay unchanged.
 - R28 GIVEN several chat exports WHEN uploaded together THEN one review SHALL read them all (≤40 pairs in total), and each citation SHALL name its chat ("Chat <archivo> · línea N"); the first chat keeps ids `m<line>`, the others `c<k>-m<line>`.
-- [ ] T17 (R20) corrected sheet · [ ] T18 (R21) .ics · [ ] T19 (R22) dismiss + undo · [ ] T20 (R23) transcripts listed
-- [ ] T21 (R24) cost and time · [ ] T22 (R25) re-read Sheets link · [ ] T23 (R26) client aliases
-- [ ] T24 (R27) price and address kinds · [ ] T25 (R28) several chats per review
+- [x] T17 (R20) corrected sheet · [x] T18 (R21) .ics · [x] T19 (R22) dismiss + undo · [x] T20 (R23) transcripts listed
+- [x] T21 (R24) cost and time · [x] T22 (R25) re-read Sheets link · [x] T23 (R26) client aliases
+- [x] T24 (R27) price and address kinds · [x] T25 (R28) several chats per review
 
 ## Open questions (≤5, closed)
 - Runtime LLM: Gemini Flash via `GEMINI_API_KEY` from env (free tier). Hosting (Cloudflare Pages or other) and whether to also mirror the UI in Lovable: Miguel decides at the end.
