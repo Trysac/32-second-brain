@@ -75,8 +75,8 @@ Stacks on top of any challenge; no form. Post on LinkedIn, X, Instagram or TikTo
 | Benefit | Finding | Source |
 |---|---|---|
 | Google Cloud "up to USD 300" | HackRadar links to a YouTube tutorial on the **standard new-customer Free Trial** (USD 300, 91 days). This is not a hackathon coupon. You qualify only if you were **never a paying Google Cloud, Maps Platform or Firebase customer** and **never signed up for the trial before**. So it is not additional to a trial an account already has or had. | [S4], [S8] |
-| Lovable Pro 1 | Code `<participant code>` for Pro 1 (100 credits, monthly). HackRadar does not publish the amount. **Miguel confirmed on 2026-11-27** that it covers the full Pro plan (USD 25, 100 credits) at no cost. | [S4] |
-| Sol AI Plus | Coupon `<participant coupon>`: 100% off the first month; one per account; redeem by 28 Feb 2027 at https://buildsol.ai/billing (link from HackRadar `/recursos`). The Plus list price was not found. | [S4], [S9] |
+| Lovable Pro 1 | Participant code (same for every registered participant; see HackRadar `/recursos`) for Pro 1 (100 credits, monthly). HackRadar does not publish the amount. **Miguel confirmed on 2026-11-27** that it covers the full Pro plan (USD 25, 100 credits) at no cost. | [S4] |
+| Sol AI Plus | Participant coupon (same for every registered participant; see HackRadar `/recursos`): 100% off the first month; one per account; redeem by 28 Feb 2027 at https://buildsol.ai/billing (link from HackRadar `/recursos`). The Plus list price was not found. | [S4], [S9] |
 
 **Activated (2026-11-27, by Miguel).** Lovable Pro is active with 100 credits. Sol AI Plus is active with 1,010,000 credits.
 

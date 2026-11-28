@@ -46,7 +46,7 @@ Rules shown on every screen: **every answer cites its source**, **actions wait f
 |---|---|---|
 | Navigable prototype | **Lovable Pro** (hackathon code, 100 credits) | Free |
 | Brand look | Mycelium press kit (mycelium-ai.co/press) | Free |
-| Voice interview (optional) | **Sol AI Plus** (`<participant coupon>`) with LATAM voice | Free, first month |
+| Voice interview (optional) | **Sol AI Plus** (participant coupon) with LATAM voice | Free, first month |
 | Mock data | Hand-written JSON for the Andina distributor, kept in this repo | Free |
 | Pitch video | Screen recording plus voice-over | Free |
 | Repo | This repo, made public before submission: README, flows, architecture, mock data | Free |
