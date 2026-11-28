@@ -119,6 +119,12 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - Weak spot, not changed: `/historial` is empty with sample data (history records live reviews only).
 - Still Miguel's: downloads, saving an alias, the Sheets re-read, mic capture, real-phone share target, the Lovable badge (A14), publish.
 
+## "Compilación fallida" on GitHub pushes (2026-11-28, checked)
+- Symptom: the editor's page text lists "Compilación fallida" and "La vista previa está desactualizada" on all 30 "Pushed from GitHub" cards, including Lovable's own README commit.
+- Cause: those labels are hidden alternative states. Each card stacks three layers in one grid cell and only the layer at opacity 1 is shown ("Pushed from GitHub" + title). DOM check: 30 "Compilación fallida" labels, 0 with opacity above 0. Text extraction (get_page_text) reads hidden layers too.
+- Evidence the build is fine: `npx vite build` in 32-bolete-ui exits 0 (main 9d10df4), and the preview serves 9d10df4 ("Vista previa activa").
+- Rule: judge Lovable card status from a screenshot or computed opacity, never from page text.
+
 ## Open
 - Not published; hosting undecided.
 - Repo visibility: private for now.
