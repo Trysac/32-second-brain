@@ -161,6 +161,8 @@ La página del reto pide este tema por nombre: "Lo que aprendiste usando las her
 >
 > Lovable. Lo usé como vitrina: el proyecto vive ahí, con su vista previa y su publicación, y el código lo escribo y lo pruebo en mi repo. Las dos cosas quedan sincronizadas.
 >
+> Sol. La voz del video la generé con Sol Studio, con una voz de Perú. Le pasé el guion escena por escena y le pedí narrar con calma, como un video de producto. Ocho audios en pocos minutos, sin grabar nada yo.
+>
 > Lo que no funcionó al principio: la planilla real no se parece a la de ejemplo. Saldo en vez de stock, "1.200" con punto, "40 cajas" pegado al número. Tuve que enseñarle a Bolete a leer planillas de Perú.
 >
 > ¿Qué herramienta del hackathon les sorprendió más?
