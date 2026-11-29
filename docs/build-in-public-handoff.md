@@ -185,9 +185,9 @@ Visual: carpeta exportada junto a la planilla con "Saldo" y "1.200" (datos ficti
 
 ### Post 7. Antes y después
 
-Para el mini reto "Publica en cualquier red el antes y el después de tu prototipo". Pedido el 29 nov: post 6 se adelanta al Dom 29 15:00 y este sale el Dom 29 a las 20:00 o más tarde, para reclamar todos los retos ese día.
+Para el mini reto "Publica en cualquier red el antes y el después de tu prototipo". Pedido el 29 nov: post 6 se adelanta al Dom 29 15:00 y este sale el Dom 29 a las 20:00 o más tarde, para reclamar todos los retos ese día. El equipo de LinkedIn confirmó el post 6 a las 15:00 (recordatorio de las 15:05 con el link y el primer comentario de ERESTEL) y programa este a las 20:00 cuando reciba la imagen; 30X y Makers Fellowship van como menciones reales.
 
-> Antes y después de Bolete en #Hackathon30X (30X, @makers_fellowship), con un día de diferencia.
+> Antes y después de Bolete en el #Hackathon30X de 30X y Makers Fellowship, con un día de diferencia.
 >
 > Antes, sábado 28 a mediodía: el prototipo que generé en Lovable. Las pantallas ya estaban, pero con datos fijos. No leía ningún archivo.
 >
