@@ -186,4 +186,5 @@ Visual: carpeta exportada junto a la planilla con "Saldo" y "1.200" (datos ficti
 
 | # | Red | Link del post | Publicado (fecha, hora) | Enviado al grupo (fecha, hora) |
 |---|---|---|---|---|
-| | | | | |
+| 1 | LinkedIn | https://lnkd.in/p/exWvRRWM | 29 nov, programado 08:00 | 29 nov, enviado (confirmado por Miguel; hora sin registrar) |
+| 2 | LinkedIn | https://lnkd.in/p/ei6Sa6-m | 29 nov, programado 11:00 | 29 nov, enviado (confirmado por Miguel; hora sin registrar) |
