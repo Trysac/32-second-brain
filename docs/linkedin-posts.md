@@ -82,7 +82,7 @@ Visual: screenshot of the exported folder (Meta/Facts, Meta/Exceptions, CRM) nex
 > - Se instala en el celular y la demo funciona sin internet.
 > - La memoria se exporta y es de la empresa.
 >
-> Demo: [demo] · Video: [video]
+> Demo: bolete-operations-agent.lovable.app · Video: youtu.be/JhsaVNqP3ic
 >
 > Gracias a quienes comentaron los posts anteriores. ¿Qué le agregarían?
 

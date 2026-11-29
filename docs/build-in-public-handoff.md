@@ -23,7 +23,7 @@ Recomendaciones nuestras, no reglas del reto: cerrar cada post con una pregunta,
 
 - Solo datos ficticios en textos, capturas y video: Distribuidora Andina, Rosa (jefa de operaciones), Celia, Bodega Sur. Nunca un chat real, nombres reales, claves de API, el editor de Lovable, códigos promocionales ni el repo `32-second-brain`.
 - Se puede enlazar el repo de la app, público desde el 29 nov: github.com/Trysac/bolete-operations-agent
-- Demo publicada: https://bolete-operations-agent.lovable.app (verificada el 29 nov). `[video]` queda vacío hasta que esté el video. Si el post sale antes, se publica sin esa parte y el link va después en un comentario.
+- Demo publicada: https://bolete-operations-agent.lovable.app (verificada el 29 nov). Video del pitch (oculto en YouTube, subido el 29 nov): https://youtu.be/JhsaVNqP3ic.
 - Español simple, sin signos de exclamación, sin guiones largos.
 - LinkedIn corta después de unas 3 líneas: el gancho va primero.
 - La etiqueta de 30X y la de Makers se ponen desde el editor, eligiendo la página oficial en el desplegable, para que enlacen y no queden como texto.
@@ -131,7 +131,7 @@ Visual: captura de la carpeta exportada (Meta/Facts, Meta/Exceptions, CRM) junto
 > - La memoria se exporta y es de la empresa.
 >
 > Código: github.com/Trysac/bolete-operations-agent
-> Demo: bolete-operations-agent.lovable.app · Video: [video]
+> Demo: bolete-operations-agent.lovable.app · Video: youtu.be/JhsaVNqP3ic
 >
 > Gracias a quienes comentaron los posts anteriores. ¿Qué le agregarían?
 
