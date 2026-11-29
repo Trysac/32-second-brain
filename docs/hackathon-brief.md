@@ -36,6 +36,13 @@ Research date: 2026-11-27 (kickoff day). Sources are listed at the end; every fa
 
 Still not published: prize amounts, Demo Day format and length, max team size.
 
+Demo Day check, 2026-11-29 afternoon (Lima), after submissions closed [S1][S4][S5]:
+- HackRadar home: "Entregas cerradas" (deadline shown as Sun 29 Nov, 12:10 p.m.); project "Enviado"; participation certificate ready to download; "Próximas actividades: No hay actividades por ahora."
+- HackRadar `/agenda`: "No hay actividades programadas por ahora." Times are Colombia time and synced with Luma, so a Demo Day slot would show up there.
+- Official site timeline: 30 Nov and 1 Dec "Demo Day frente a empresas", 2 Dec winners. FAQ: the whole event, closing ceremony included, is online; the repo must stay public while projects are reviewed.
+- Mycelium challenge: projects are scored 1 to 5 on the 5 criteria, and the top 10 of each challenge goes to the final. So Demo Day is very likely for finalists only; no page says how finalists are told, the format or the length.
+- Still unknown: whether Bolete is a finalist, the slot, the format and the length. Watch the HackRadar agenda, email and the WhatsApp groups; the contact is hackathones@30x.com.
+
 ## 3. "Comienza con tu segundo cerebro" — Mycelium challenge (no code)
 
 Source: HackRadar `/recursos/segundo-cerebro` [S5]. Owner: **Mycelium** (corrects the earlier guess of 30X). Miguel participates **solo**.
