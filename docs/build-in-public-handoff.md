@@ -46,7 +46,7 @@ Horas de Lima. La entrega ya está hecha (04:37), así que el post 4 ya no esper
 | 1 | El problema | Dom 29, 08:00 | línea del chat y fila de la planilla lado a lado |
 | 2 | Cómo funciona por dentro | Dom 29, 11:00 | carrusel de 4 láminas o grabación de 20 s |
 | 4 | Entregado | Dom 29, 18:00 | video del pitch |
-| 7 | Antes y después | Dom 29, 20:00 o más tarde | imagen antes y después de la radiografía |
+| 7 | Antes y después | Dom 29, 20:00 (programado y confirmado) | imagen antes y después de la radiografía, con texto alternativo |
 | 6 | Herramientas de los sponsors | Dom 29, 15:00 (adelantado; antes Lun 30, 08:30) | carpeta exportada y planilla con "Saldo" |
 | 3 | La memoria es de la empresa | Lun 30, 18:00 | carpeta exportada y una nota abierta |
 | 5 | Lecciones | Mar 1 dic, 12:00 | tarjeta de texto |
