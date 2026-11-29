@@ -66,7 +66,8 @@ Verificados contra el código y los datos de ejemplo de la app el 29 nov 2026.
 - Una demo guiada de 1 minuto recorre las pantallas con datos de ejemplo, sin subir nada.
 
 - Demo pública: https://bolete-operations-agent.lovable.app. "Usar datos de ejemplo" y "Ver demo de 1 minuto" no suben nada.
-- En la versión publicada, con archivos subidos, la revisión tardó 6,0 segundos y costó unos US$ 0,003.
+- La demo pública no llama al modelo, para que nadie gaste la clave. Si alguien sube sus archivos, Bolete avisa y muestra los datos de ejemplo. No invitar en los posts a subir archivos propios en la demo.
+- En nuestra prueba con archivos subidos, la revisión tardó 6,0 segundos y costó unos US$ 0,003.
 - Se puede instalar en el celular como app (Chrome no marca ningún problema). Verificado en computadora, no en un teléfono real.
 
 Usar con cuidado: "funciona sin internet" solo es cierto para las pantallas que ya se abrieron una vez con internet. Mejor no usarlo en los posts.

@@ -6,6 +6,8 @@ Voice-over: Sol AI text-to-speech with a LATAM voice (sponsor tool), generated f
 
 What is live and what is simulated (say it, scope §6): the contradiction check on the uploaded files is live (Gemini Flash). Drafts, approvals, rules, the morning home and the history run on the files and the sample data in the browser; nothing is sent.
 
+Take 1 was recorded while the key was on the published app. Since 2026-11-29 the public app does not call the model (key removed); a new take with the live check must run locally (`npm run dev`).
+
 | # | Time | Screen | Voice-over |
 |---|---|---|---|
 | 1 | 0:00–0:20 | /onboarding, step 1, still | Rosa es jefa de operaciones en Distribuidora Andina, una distribuidora de ficción en Lima. Veinticinco personas, unos ciento veinte pedidos al día. Su operación vive en grupos de WhatsApp y en un Excel de stock. Lo que se promete en el chat y lo que dice la planilla no coinciden, y nadie lo nota hasta que el camión sale incompleto. |

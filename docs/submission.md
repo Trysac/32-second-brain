@@ -35,6 +35,6 @@ Cómo se lanzaría mañana
 Bolete no pide integración: una jefa de operaciones exporta un chat y sube su hoja, y en minutos tiene la radiografía. Se instala en el teléfono como una app, y las pantallas que ya abriste siguen funcionando sin conexión. Dentro de Mycelium, Bolete es el primer agente que se abre para el rol de operaciones y alimenta la bóveda que ya usa el resto del producto.
 
 Pruébalo
-"Usar datos de ejemplo" y "Ver demo de 1 minuto" recorren todo con datos ficticios, sin subir nada.
+"Usar datos de ejemplo" y "Ver demo de 1 minuto" recorren todo con datos ficticios, sin subir nada. En la demo pública el modelo está apagado para no exponer la clave: si subes archivos, Bolete lo dice y muestra los datos de ejemplo. La revisión con el modelo se ve en el video.
 
 Todos los datos del proyecto son ficticios.

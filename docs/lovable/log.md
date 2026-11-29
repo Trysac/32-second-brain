@@ -157,5 +157,6 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - 375 px (Playwright, Chromium): 8 routes with sample data, no sideways scroll; /radiografia and /pedidos screenshots read clean.
 - Installable: Chrome CDP `Page.getInstallabilityErrors` returns none; manifest has no errors (standalone, start_url /, SVG icons, share_target).
 - Offline (Playwright `setOffline`): after one online pass over the 8 routes, all 8 reload offline with their content. Not covered: a screen never opened online fails offline with "Esta página no cargó", because `public/sw.js` caches at runtime and does not precache the route chunks.
-- Still Miguel's: mic capture, real-phone share target, install and offline on a real phone.
+- Dropped by Miguel (2026-11-29): real-phone tests (share target, install, offline). Mic assumed to work, not verified.
 - Repo Trysac/bolete-operations-agent is public since 2026-11-29.
+- Key exposure: the three server functions (`classify`, `ask`, `media`) call Gemini with no auth and no rate limit, so anyone with the link could spend the key. Miguel removed GEMINI_API_KEY from Lovable Secrets. Lesson: Lovable applies a secret change to the live app only after Publicar; a check before the republish still ran live (about US$ 0.003). Claude republished with Miguel's go-ahead. Check at 03:48: seed upload returns `missing_key` and the screen falls back to the labelled sample. The live review now runs only locally.
