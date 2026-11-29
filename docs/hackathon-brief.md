@@ -47,7 +47,7 @@ Mini retos, https://hackathon.30x.com/retos, read 2026-11-29 afternoon:
 - Points for small tasks "durante el hackathon"; evidence is a link or a photo, reviewed by 30X and Makers. Only prize named: merch for the top scorers in the hubs. No deadline and no prize for remote players on the page.
 - Login: the email and the document number used at sign-up. Miguel only (a document number is never typed by an agent).
 - Bolete already has evidence for: LinkedIn post on the chosen challenge tagging 30X, 20 (post 1); sponsor or ally tool integrated, 30 (Sol voice, Lovable, Gemini: repo, video, post 6); landing with name and logo, 20 (demo URL); a technical error and how it was solved, 20 (post 6, from Mon 30 08:30); a real fact with a source, 10 (docs/research/01-ops-pain-extraction.md, for example OSIPTEL Erestel 2025: 98.6% of IM users 12+ in Peru use WhatsApp).
-- Needs Miguel: demo working on the phone, 20 (a screenshot taken on his phone); an AI tool never used before, 20 (only if Sol was new to him).
+- Needs Miguel: demo working on the phone, 20 (a screenshot taken on his phone); an AI tool never used before, 20 (Miguel confirmed 2026-11-29 that Sol was new to him; evidence: post 6, which tells how the Sol voice went).
 - Not eligible: first commit before Fri 22:00 (the 26 Nov commit is Lovable's empty template; Bolete work starts 28 Nov); the +30 streak (Fri, Sat and Sun); hub-only tasks.
 
 ## 3. "Comienza con tu segundo cerebro" — Mycelium challenge (no code)
