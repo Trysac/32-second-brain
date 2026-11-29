@@ -46,7 +46,8 @@ Horas de Lima. La entrega ya está hecha (04:37), así que el post 4 ya no esper
 | 1 | El problema | Dom 29, 08:00 | línea del chat y fila de la planilla lado a lado |
 | 2 | Cómo funciona por dentro | Dom 29, 11:00 | carrusel de 4 láminas o grabación de 20 s |
 | 4 | Entregado | Dom 29, 18:00 | video del pitch |
-| 6 | Herramientas de los sponsors | Lun 30, 08:30 | carpeta exportada y planilla con "Saldo" |
+| 7 | Antes y después | Dom 29, 20:00 o más tarde | imagen antes y después de la radiografía |
+| 6 | Herramientas de los sponsors | Dom 29, 15:00 (adelantado; antes Lun 30, 08:30) | carpeta exportada y planilla con "Saldo" |
 | 3 | La memoria es de la empresa | Lun 30, 18:00 | carpeta exportada y una nota abierta |
 | 5 | Lecciones | Mar 1 dic, 12:00 | tarjeta de texto |
 
@@ -181,6 +182,26 @@ La página del reto pide este tema por nombre: "Lo que aprendiste usando las her
 > ¿Qué herramienta del hackathon les sorprendió más?
 
 Visual: carpeta exportada junto a la planilla con "Saldo" y "1.200" (datos ficticios).
+
+### Post 7. Antes y después
+
+Para el mini reto "Publica en cualquier red el antes y el después de tu prototipo". Pedido el 29 nov: post 6 se adelanta al Dom 29 15:00 y este sale el Dom 29 a las 20:00 o más tarde, para reclamar todos los retos ese día.
+
+> Antes y después de Bolete en #Hackathon30X (30X, @makers_fellowship), con un día de diferencia.
+>
+> Antes, sábado 28 a mediodía: el prototipo que generé en Lovable. Las pantallas ya estaban, pero con datos fijos. No leía ningún archivo.
+>
+> Después, domingo 29: Bolete lee el chat exportado de WhatsApp y la planilla de stock reales. El parseo y el emparejamiento corren en el navegador; Gemini Flash solo decide qué pares chocan. Cada contradicción cita la línea del chat y la fila de la planilla, y suma los soles en riesgo.
+>
+> Corrida real con datos de ficción: 15 mensajes de 6 personas y 16 filas, 3 contradicciones en 5,7 segundos.
+>
+> Lo que más cambió no se ve en la captura: si Bolete no lo puede citar, no lo dice.
+>
+> Demo: https://bolete-operations-agent.lovable.app
+>
+> ¿Qué cambió más en su prototipo de un día a otro?
+
+Visual: `bolete-antes-despues.png` (1280 × 720), la radiografía del commit 9c2304d (28 nov 12:12 Lima, último prototipo de Lovable antes de la detección real) junto a la demo publicada con los datos de ejemplo.
 
 ## 7. Registro de envíos
 
