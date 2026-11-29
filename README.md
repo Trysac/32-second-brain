@@ -1,44 +1,41 @@
-# Bolete
+# Bolete: specs, research and decisions
 
-Operations agent for a small distributor (hackathon entry, 30X x Makers, Mycelium "segundo cerebro").
-Rosa uploads a WhatsApp export (.txt) and a stock sheet (.csv). Bolete shows at most 3 contradictions
-between what was said in the chat and what the sheet says, each citing the chat line and the sheet row.
+Second-brain repo for **Bolete, the operations agent of Mycelium**. Hackathon entry for 30X × Makers, challenge "Comienza con tu segundo cerebro" (Mycelium), area: Operations.
 
-All sample data is fictional (Distribuidora Andina, Rosa, Celia).
+The app lives in `Trysac/bolete-operations-agent` (local folder `32-bolete-ui`). This repo holds everything that led to it: the brief, the research, the scope, the spec, the decisions and the build log.
 
-## Flow
+All data is fictional: Distribuidora Andina, Rosa (operations lead), Celia, Bodega Sur and the other clients.
 
-1. Onboarding: three questions, two uploads, or "Usar datos de ejemplo" (works offline).
-2. X-ray: up to 3 contradictions with quote, chat line, sheet row, confidence and tier (gris, azul, rojo).
-3. Ledger: draft message per item, approve (azul reversible with undo, rojo needs a confirmation checkbox).
-4. Rules of clients and exception inbox (simulated data in this version).
+## Read in this order
 
-If the model call fails, times out or returns something invalid, Bolete falls back to the seeded
-result and labels it "Datos de ejemplo". Chat and sheet are parsed in the browser; only candidate
-pairs travel to the classify function.
+1. `docs/hackathon-brief.md`: the challenge, the judging criteria and the rules, each fact with its source.
+2. `docs/research/summary.md`: what deep research found about operations pain in small LATAM distributors, and what Mycelium already ships (`04-sponsor-fit-extraction.md`, checked against its public code in `05-code-and-tooling-check.md`).
+3. `docs/scope.md`: the pitch, the persona (Rosa) and the MVP: day-one X-ray, contradiction ledger, client rules with proof, operations home, trust layer.
+4. `SPEC.md`: numbered requirements (R1 to R46) and tasks (T1 to T43); tests in the app repo name the requirement they cover.
+5. `docs/adr/`: ADR-001 (pure TypeScript engine, Lovable as UI shell), ADR-002 (UI built in code), ADR-003 (V4 design and wording).
+6. `STATE.md`, `CHANGELOG.md`, `feature_list.json`: what is done, how it was checked, and what is not verified yet.
 
-## Layout
+Also here: `docs/lovable/` (prompts and sync log with the Lovable project), `docs/linkedin-posts.md` (Construye en Público drafts and verified facts), `docs/v3-backlog.md`.
 
-- `engine/`: parsing, candidate pairing, prompt hash, schema validation, `detectContradictions`. See `engine/README.md`.
-- `app/`: Vite + React UI (`src/`), Cloudflare Pages Function `functions/classify.ts`.
-- `prompts/contradiction-v1.md`: versioned prompt, referenced by hash.
-- `seed/`: fictional chat, stock sheet and precomputed ledger.
-- `runs/runs.jsonl`: append-only run records (model, tokens, latency, prompt hash). Local only.
+## Versions
 
-## Commands
+| Version | What it added |
+|---|---|
+| 0.1 | Engine: WhatsApp parser, stock CSV parser, candidate pairing, versioned prompt, run record, seeded fallback. |
+| 0.2-0.3 | xlsx, pasted tables, Google Sheets links, voice notes and photos from the chat zip, soles at risk, WhatsApp links for approved drafts, price and address mismatches (`contradiction-v2`). |
+| 0.4 | Oversold SKUs and overdue deliveries by plain rules, daily summary, eval set per prompt version, clients and history views, installable PWA, design pass (ADR-003). |
+| 0.5 | Guided one-minute demo. |
+| 0.6 | "Exportar a Mycelium": the review as an ai-brain-starter vault of Markdown notes. Live Gemini run checked on the seed (3 items in 5.7 s). |
+| 0.7 | Real sheet formats (Peruvian numbers, Spanish headers, look-alike columns) and sample review history. |
 
+## The early prototype in this repo
+
+`engine/`, `app/`, `prompts/`, `seed/` and `runs/` are the first prototype (0.1), built before ADR-002 moved the UI to the app repo. The engine and the seed were carried over; the current code, prompts and tests are in the app repo. This copy is kept as the record of where it started.
+
+```sh
+just verify   # typecheck, tests and build of the early prototype
 ```
-just verify      # typecheck + all tests + app build
-just test        # all tests
-npm run dev -w app
-```
 
-Tests never call a live LLM; they use recorded cassettes.
+## How the work was run
 
-## Deployment notes
-
-- Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, default `gemini-2.5-flash`) as an environment secret on the host. The function reads it only at runtime; it is never in the repo.
-- `functions/classify.ts` imports the prompt with `?raw`. The Pages bundler must support text imports; this is an assumption not yet verified on Cloudflare.
-- In dev, `vite.config.ts` serves `/classify` with the same handler and appends run records to `runs/runs.jsonl`.
-- Fonts load from Google Fonts; offline the UI falls back to system fonts.
-- Nothing is deployed or pushed by this build.
+Spec, then a failing test commit, then the code, then a fresh-context diff review, then the close in this repo (`STATE.md`, `feature_list.json`, `CHANGELOG.md`, `docs/lovable/log.md`). Tests never call the live model; they replay recorded answers.
