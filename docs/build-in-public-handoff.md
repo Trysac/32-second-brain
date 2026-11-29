@@ -2,7 +2,16 @@
 
 Documento para el equipo que publica y programa los posts de Miguel. Claude redactó y verificó; el equipo edita, publica y programa. Claude no publica ni programa nada.
 
-Escrito el 29 nov 2026. Este documento reemplaza, para la publicación, a `docs/linkedin-posts.md`.
+Escrito el 29 nov 2026, actualizado el 29 nov a las 04:40 (hora de Lima) con la entrega hecha y las horas de publicación. Este documento reemplaza, para la publicación, a `docs/linkedin-posts.md`.
+
+## 0. De qué va todo esto
+
+- **Qué es.** Miguel participa solo (equipo Trysac) en el hackathon 30X × Makers, 27 al 29 nov 2026, online para LATAM. Eligió el reto de Mycelium, "Comienza con tu segundo cerebro", área Operaciones.
+- **Qué construyó.** Bolete, el agente de operaciones de Mycelium. Una distribuidora pequeña sube el chat exportado de WhatsApp y su planilla de stock, y Bolete le muestra como máximo 3 contradicciones entre lo que se prometió en el chat y lo que hay en stock, cada una citando la línea del chat y la fila de la planilla. Todo lo que propone es un borrador que una persona aprueba. Los datos son de ficción (Distribuidora Andina, Rosa).
+- **Entrega.** Hecha el dom 29 nov a las 04:37 en HackRadar; estado "Listo para evaluar". Se puede reemplazar hasta las 12:00 del mismo día. Enlaces entregados: repo https://github.com/Trysac/bolete-operations-agent, demo https://bolete-operations-agent.lovable.app, pitch https://youtu.be/JhsaVNqP3ic (3 min, oculto en YouTube).
+- **Qué sigue en el hackathon.** Demo Day el 30 nov y el 1 dic, ganadores el 2 dic.
+- **Qué les toca a ustedes.** El reto extra "Construye en Público": 6 posts en LinkedIn entre hoy domingo y el martes 1 dic, a las horas de la sección 3. Ustedes editan, publican o programan, y le pasan a Miguel el link de cada post publicado. Miguel lo manda al grupo de WhatsApp del reto; un post que no llega al grupo no cuenta. Las reglas del reto están en la sección 1 y las de contenido en la 2; los textos listos, en la 6; los datos que se pueden citar, en la 5.
+- **Lo que no deben hacer.** Mencionar o enlazar el repo `32-second-brain` (es privado), mostrar datos reales, claves o el editor de Lovable, o invitar a subir archivos propios en la demo pública (no llama al modelo).
 
 ## 1. Las reglas del reto (verificadas)
 
@@ -30,16 +39,18 @@ Recomendaciones nuestras, no reglas del reto: cerrar cada post con una pregunta,
 
 ## 3. Calendario
 
-Hoy es domingo y vamos tarde para "todo el fin de semana", así que se reparten y se sigue hasta el martes.
+Horas de Lima. La entrega ya está hecha (04:37), así que el post 4 ya no espera a las 12:00. El reto cuenta lo publicado hasta el martes 1 dic, y premia la constancia: un post por bloque, repartidos en los tres días.
 
-| # | Post | Cuándo | Visual |
+| # | Post | Cuándo (hora de Lima) | Visual |
 |---|---|---|---|
-| 1 | El problema | Dom 29, lo antes posible | línea del chat y fila de la planilla lado a lado |
-| 2 | Cómo funciona por dentro | Dom 29, unas 2 h después del 1 | carrusel de 4 láminas o grabación de 20 s |
-| 4 | Entregado | Dom 29, después de la entrega (12:00) | video del pitch |
-| 6 | Herramientas de los sponsors | Lun 30, mañana | carpeta exportada y planilla con "Saldo" |
-| 3 | La memoria es de la empresa | Lun 30, tarde | carpeta exportada y una nota abierta |
-| 5 | Lecciones | Mar 1 dic, antes del fin del día | tarjeta de texto |
+| 1 | El problema | Dom 29, 08:00 | línea del chat y fila de la planilla lado a lado |
+| 2 | Cómo funciona por dentro | Dom 29, 11:00 | carrusel de 4 láminas o grabación de 20 s |
+| 4 | Entregado | Dom 29, 18:00 | video del pitch |
+| 6 | Herramientas de los sponsors | Lun 30, 08:30 | carpeta exportada y planilla con "Saldo" |
+| 3 | La memoria es de la empresa | Lun 30, 18:00 | carpeta exportada y una nota abierta |
+| 5 | Lecciones | Mar 1 dic, 12:00 | tarjeta de texto |
+
+Si algún post sale tarde, se corre el siguiente; no se juntan dos en menos de 2 horas. El post 5 sale el martes a más tardar a las 18:00, para que el link llegue al grupo ese mismo día.
 
 Opcional: el mismo contenido en X como hilo corto. Cada link de X también se manda al grupo.
 
@@ -161,7 +172,7 @@ La página del reto pide este tema por nombre: "Lo que aprendiste usando las her
 >
 > Lovable. Lo usé como vitrina: el proyecto vive ahí, con su vista previa y su publicación, y el código lo escribo y lo pruebo en mi repo. Las dos cosas quedan sincronizadas.
 >
-> Sol. La voz del video la generé con Sol Studio, con una voz de Perú. Le pasé el guion escena por escena y le pedí narrar con calma, como un video de producto. Ocho audios en pocos minutos, sin grabar nada yo.
+> Sol. La voz del video la generé con Sol Studio, con una voz de Perú. Le pasé el guion escena por escena y le pedí narrar con calma, como un video de producto. Nueve audios en pocos minutos, sin grabar nada yo.
 >
 > Lo que no funcionó al principio: la planilla real no se parece a la de ejemplo. Saldo en vez de stock, "1.200" con punto, "40 cajas" pegado al número. Tuve que enseñarle a Bolete a leer planillas de Perú.
 >
