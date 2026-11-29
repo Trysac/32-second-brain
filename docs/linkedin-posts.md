@@ -8,7 +8,7 @@ For Miguel's LinkedIn writer. Claude drafts; the writer edits and publishes. Sup
 - Send each post link to the hackathon WhatsApp group before Tue 1 Dec. A post not sent there does not count.
 - Judged on: consistency over the weekend, content that helps others understand the build, format, and conversation. So: one post per day plus a recap, each ending in a question, each with a visual.
 - Screenshots and video only with the fictional seed (Distribuidora Andina, Rosa, Bodega Sur). Never a real chat, real names, API keys, the Lovable editor, promo codes or private repo links.
-- `[demo]` and `[video]` stay empty until the app is published (Miguel's go-ahead). The repos are private until Miguel says otherwise.
+- `[demo]` and `[video]` stay empty until the app is published (Miguel's go-ahead). The app repo (github.com/Trysac/bolete-operations-agent) is public since 2026-11-29 and can be linked; `32-second-brain` stays private, never link it.
 - Plain Spanish, no exclamation marks. Short lines; LinkedIn cuts after about 3 lines, so the hook goes first.
 
 ## Facts the writer can use (verified 2026-11-28)
@@ -23,7 +23,7 @@ For Miguel's LinkedIn writer. Claude drafts; the writer edits and publishes. Sup
 - Installable on the phone; the sample demo works offline. A 1-minute guided demo walks the screens.
 - Quality: tests never call the model; an evaluation set with recorded answers measures precision and recall per prompt version.
 
-## 1. Friday recap (publish first, Saturday)
+## 1. The problem (publish first)
 
 > El viernes arrancó #Hackathon30X con 30X y @makers_fellowship. Elegí el reto de Mycelium: un segundo cerebro para empresas.
 >
@@ -37,9 +37,9 @@ For Miguel's LinkedIn writer. Claude drafts; the writer edits and publishes. Sup
 
 Visual: one image, the chat line and the sheet row side by side (fictional data), joined by a line.
 
-## 2. Saturday: how it works inside (the "help others understand" post)
+## 2. How it works inside (the "help others understand" post)
 
-> Día 2 de #Hackathon30X (30X, @makers_fellowship). Cómo funciona Bolete por dentro, en 4 pasos:
+> Cómo funciona Bolete por dentro, en 4 pasos. #Hackathon30X con 30X y @makers_fellowship.
 >
 > 1. Lee el chat de WhatsApp y la planilla en tu navegador. Los archivos no salen de tu equipo.
 > 2. Cruza cliente y producto para armar solo los pares que pueden chocar. En la prueba: 15 mensajes y 16 filas se volvieron 13 pares.
@@ -54,11 +54,11 @@ Visual: one image, the chat line and the sheet row side by side (fictional data)
 
 Visual: carousel of 4 slides, one per step, or a 20 second screen recording: upload, "Leí 15 mensajes de 6 personas", the X-ray with three cited items.
 
-## 3. Saturday night: the memory belongs to the company
+## 3. The memory belongs to the company
 
 > Una decisión de diseño en #Hackathon30X (30X, @makers_fellowship): la memoria de tu operación es tuya, no de la herramienta.
 >
-> Bolete guarda lo que aprende: reglas informales de clientes ("Bodega Sur solo recibe antes de las 10"), contradicciones, decisiones aprobadas. Hoy le agregué "Exportar a Mycelium": te descargas todo como notas Markdown, cada una con su fuente y su fecha.
+> Bolete guarda lo que aprende: reglas informales de clientes ("Bodega Sur solo recibe antes de las 10"), contradicciones, decisiones aprobadas. El sábado le agregué "Exportar a Mycelium": te descargas todo como notas Markdown, cada una con su fuente y su fecha.
 >
 > Una regla que nadie reconfirma en 60 días queda marcada para revisar. Lo que se dijo en un chat hace dos meses no es una verdad eterna.
 >
@@ -68,7 +68,7 @@ Visual: carousel of 4 slides, one per step, or a 20 second screen recording: upl
 
 Visual: screenshot of the exported folder (Meta/Facts, Meta/Exceptions, CRM) next to one note showing its quote and source.
 
-## 4. Sunday: delivered
+## 4. Delivered (after the submission)
 
 > Entregado. Bolete en #Hackathon30X (30X, @makers_fellowship), reto Mycelium.
 >
@@ -86,7 +86,7 @@ Visual: screenshot of the exported folder (Meta/Facts, Meta/Exceptions, CRM) nex
 
 Visual: the pitch video.
 
-## 5. Monday or Tuesday: lessons (keeps the streak to 1 Dec)
+## 5. Lessons (keeps the streak to 1 Dec)
 
 > Lo que me dejó #Hackathon30X (30X, @makers_fellowship), en 3 lecciones:
 >
@@ -99,3 +99,54 @@ Visual: the pitch video.
 > ¿Cuál de las tres les sirve para su propio proyecto?
 
 Visual: a single text card with the 3 lessons, or a photo of the work setup without screens showing private data.
+
+## 6. What I learned with the sponsor tools
+
+The page asks for this topic by name ("Lo que aprendiste usando las herramientas de los sponsors").
+
+> Lo que aprendí usando las herramientas de los sponsors en #Hackathon30X (30X, @makers_fellowship):
+>
+> Mycelium. Su plantilla de segundo cerebro (ai-brain-starter) separa hechos, excepciones, decisiones y fichas de clientes. Bolete exporta su memoria en ese mismo formato, así lo que aprende un agente lo puede leer el resto.
+>
+> Lovable. Lo usé como vitrina: el proyecto vive ahí, con su vista previa y su publicación, y el código lo escribo y lo pruebo en mi repo. Las dos cosas quedan sincronizadas.
+>
+> Lo que no funcionó al principio: la planilla real no se parece a la de ejemplo. Saldo en vez de stock, "1.200" con punto, "40 cajas" pegado al número. Tuve que enseñarle a Bolete a leer planillas de Perú.
+>
+> ¿Qué herramienta del hackathon les sorprendió más?
+
+Visual: screenshot of the exported vault next to the sheet with "Saldo" and "1.200" (fictional data).
+
+## Publishing plan (written 2026-11-29)
+
+Source of the rules: HackRadar, Recursos, "Reto extra: Construye en Público" (read 2026-11-29).
+
+- No form: the project competes in its own challenge and also here if posts reach the group.
+- Valid platforms: LinkedIn, X, Instagram or TikTok, personal or team account.
+- Counts from the hackathon start to Tue 1 Dec. Only links sent to the "Construye en Público" WhatsApp group count. The invite link is on that HackRadar page.
+- Judged on: consistency over the weekend, content that helps others understand the build, format creativity, conversation.
+- No public scoring rules beyond this were found on HackRadar or hackathon.30x.com; the "Tabla de puntos" Miguel saw is not located yet.
+
+Order (Sunday is late for "the whole weekend", so space them out and keep going to Tuesday):
+
+| # | Post | When | Visual |
+|---|---|---|---|
+| 1 | The problem | Sun 29, now | chat line and sheet row side by side |
+| 2 | How it works inside | Sun 29, about 2 h later | 20 s screen recording or 4-slide carousel |
+| 4 | Delivered | Sun 29, after the submission (12:00) | pitch video; add demo link after Publicar |
+| 6 | Sponsor tools | Mon 30, morning | vault plus sheet screenshot |
+| 3 | Memory belongs to the company | Mon 30, afternoon | exported folder plus one note |
+| 5 | Lessons | Tue 1 Dec, before end of day | text card |
+
+Optional: cross-post each one to X as a short thread; each X link is one more link for the group.
+
+Per post, the steps:
+
+1. Miguel publishes on LinkedIn and tags 30X and Makers in the editor (the tag must resolve to the page, not plain text).
+2. Miguel copies the post link.
+3. Send to the group, only after Miguel's go-ahead for that message. One message per post: `Bolete, reto Mycelium (Trysac): <one line on the post> <link>`.
+4. Log it in the table below.
+5. Reply to every comment the same day (conversation is judged).
+
+| # | Platform | Post link | Sent to group (date, time) |
+|---|---|---|---|
+| | | | |
