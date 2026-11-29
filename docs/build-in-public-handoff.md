@@ -11,7 +11,7 @@ Escrito el 29 nov 2026, actualizado el 29 nov a las 04:40 (hora de Lima) con la 
 - **Entrega.** Hecha el dom 29 nov a las 04:37 en HackRadar; estado "Listo para evaluar". Se puede reemplazar hasta las 12:00 del mismo día. Enlaces entregados: repo https://github.com/Trysac/bolete-operations-agent, demo https://bolete-operations-agent.lovable.app, pitch https://youtu.be/JhsaVNqP3ic (3 min, oculto en YouTube).
 - **Qué sigue en el hackathon.** Demo Day el 30 nov y el 1 dic, ganadores el 2 dic.
 - **Qué les toca a ustedes.** El reto extra "Construye en Público": 6 posts en LinkedIn entre hoy domingo y el martes 1 dic, a las horas de la sección 3. Ustedes editan, publican o programan, y le pasan a Miguel el link de cada post publicado. Miguel lo manda al grupo de WhatsApp del reto; un post que no llega al grupo no cuenta. Las reglas del reto están en la sección 1 y las de contenido en la 2; los textos listos, en la 6; los datos que se pueden citar, en la 5.
-- **Lo que no deben hacer.** Mencionar o enlazar el repo `32-second-brain` (es privado), mostrar datos reales, claves o el editor de Lovable, o invitar a subir archivos propios en la demo pública (no llama al modelo).
+- **Lo que no deben hacer.** Mostrar datos reales, claves o el editor de Lovable, o invitar a subir archivos propios en la demo pública (no llama al modelo).
 
 ## 1. Las reglas del reto (verificadas)
 
@@ -30,7 +30,7 @@ Recomendaciones nuestras, no reglas del reto: cerrar cada post con una pregunta,
 
 ## 2. Reglas de contenido (de Miguel)
 
-- Solo datos ficticios en textos, capturas y video: Distribuidora Andina, Rosa (jefa de operaciones), Celia, Bodega Sur. Nunca un chat real, nombres reales, claves de API, el editor de Lovable, códigos promocionales ni el repo `32-second-brain`.
+- Solo datos ficticios en textos, capturas y video: Distribuidora Andina, Rosa (jefa de operaciones), Celia, Bodega Sur. Nunca un chat real, nombres reales, claves de API, el editor de Lovable, ni códigos promocionales. El repo `32-second-brain` es público desde el 29 nov y se puede enlazar.
 - Se puede enlazar el repo de la app, público desde el 29 nov: github.com/Trysac/bolete-operations-agent
 - Demo publicada: https://bolete-operations-agent.lovable.app (verificada el 29 nov). Video del pitch (oculto en YouTube, subido el 29 nov): https://youtu.be/JhsaVNqP3ic.
 - Español simple, sin signos de exclamación, sin guiones largos.
