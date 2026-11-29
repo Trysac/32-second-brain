@@ -98,7 +98,7 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
   - T36: icons are SVG (`sizes: any`), no PNG 192/512. Chrome installs with SVG; some Android launchers prefer PNG. Offline works after one online visit (the worker caches pages and hashed assets at runtime and precaches `/` and `/onboarding`).
   - T37: the real-phone check (share a WhatsApp export to the installed app, onboarding opens with the chat loaded) is Miguel's. Verified only in unit tests (manifest content, file picking). The share handler lives in `public/sw.js`, route `POST /compartir`, which redirects to `/onboarding?compartido=1`.
   - T36 service worker registers only in a production build and only when `window.self === window.top`, so the Lovable preview never registers it.
-  - Lovable preview and the Lovable badge (A14) not checked; the badge needs Miguel in the Lovable settings.
+  - Lovable preview and the Lovable badge (A14) not checked; the badge needs Miguel in the Lovable settings. Done 2026-11-29, see Published.
   - `.atl/` and `.claude/` stay untracked and uncommitted. `src/routeTree.gen.ts` changed only through the plugin (T30/T31 routes).
 - Strings, old → new:
   - T32/T26/T27: the old "N promesas sin respuesta" block is replaced by the "También vi" section (promesas abiertas, pedidos vencidos, sobreventas, restock drafts). Meta text there is 13 px.
@@ -117,7 +117,7 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - Checked on the preview: R41 wording, Inicio supplier rows "Escribir al proveedor / Asignar / Posponer", Clientes sorted by S/, Reglas dynamic title, Fuentes "Por conectar", skip link, "Borrar mis datos" present.
 - Local checks at 9d10df4: vitest 164/164, tsc clean, eslint 0 errors (6 pre-existing warnings).
 - Weak spot, not changed: `/historial` is empty with sample data (history records live reviews only).
-- Still Miguel's: downloads, saving an alias, the Sheets re-read, mic capture, real-phone share target, the Lovable badge (A14), publish.
+- Still Miguel's: downloads, saving an alias, the Sheets re-read, mic capture, real-phone share target, the Lovable badge (A14), publish. Badge and publish done 2026-11-29.
 
 ## "Compilación fallida" on GitHub pushes (2026-11-28, checked)
 - Symptom: the editor's page text lists "Compilación fallida" and "La vista previa está desactualizada" on all 30 "Pushed from GitHub" cards, including Lovable's own README commit.
@@ -150,6 +150,12 @@ Live run after the pass (local dev server, full seed `andina-chat.txt` + `andina
 - Preview (Chrome, desktop width): "Reiniciar demo", tour runs on /radiografia (S/ 739.00, 3 contradictions). "Exportar a Mycelium" checked by intercepting the blob, no download: bolete-mycelium-2026-11-28.zip, application/zip, 9257 bytes, 12 .md entries. /historial with sample data: note, 4 entries (S/ 4,820 to S/ 2,040), trend svg, no sideways scroll; a saved live review hides the sample.
 - Not verified: 375 px and offline/PWA. The built-in browser preview redirects to the Lovable login (not signed in); the build is cloudflare-module, so node and vite preview cannot serve it and wrangler is not installed. Check both on the published URL after Publicar.
 
-## Open
-- Not published; hosting undecided.
-- Repo visibility: private for now.
+## Published (2026-11-29)
+- Lovable badge hidden by Miguel ("Ocultar insignia de Lovable" ON, checked in Settings on 2026-11-29).
+- Published with Miguel's go-ahead: https://bolete-operations-agent.lovable.app. Publicar dialog: no credit cost, "No se encontraron problemas de seguridad", visible to anyone with the link.
+- Live run on the published URL (seed chat and stock uploaded as user files): gemini-3.8-flash, 6.0 s, 2333+402 tokens, about US$ 0.003, prompt contradiction-v2 ce3e06cdbb6a, 13 pairs, 3 contradictions (S/ 739.00), no sample fallback. GEMINI_API_KEY works on the published build.
+- 375 px (Playwright, Chromium): 8 routes with sample data, no sideways scroll; /radiografia and /pedidos screenshots read clean.
+- Installable: Chrome CDP `Page.getInstallabilityErrors` returns none; manifest has no errors (standalone, start_url /, SVG icons, share_target).
+- Offline (Playwright `setOffline`): after one online pass over the 8 routes, all 8 reload offline with their content. Not covered: a screen never opened online fails offline with "Esta página no cargó", because `public/sw.js` caches at runtime and does not precache the route chunks.
+- Still Miguel's: mic capture, real-phone share target, install and offline on a real phone.
+- Repo Trysac/bolete-operations-agent is public since 2026-11-29.

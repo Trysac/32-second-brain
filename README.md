@@ -15,7 +15,7 @@ All data is fictional: Distribuidora Andina, Rosa (operations lead), Celia, Bode
 5. `docs/adr/`: ADR-001 (pure TypeScript engine, Lovable as UI shell), ADR-002 (UI built in code), ADR-003 (V4 design and wording).
 6. `STATE.md`, `CHANGELOG.md`, `feature_list.json`: what is done, how it was checked, and what is not verified yet.
 
-Also here: `docs/lovable/` (prompts and sync log with the Lovable project), `docs/linkedin-posts.md` (Construye en Público drafts and verified facts), `docs/v3-backlog.md`.
+Also here: `docs/lovable/` (prompts and sync log with the Lovable project), `docs/build-in-public-handoff.md` (Construye en Público posts and rules for the LinkedIn team; `docs/linkedin-posts.md` is the earlier draft), `docs/v3-backlog.md`.
 
 ## Versions
 

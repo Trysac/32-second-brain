@@ -23,7 +23,7 @@ Recomendaciones nuestras, no reglas del reto: cerrar cada post con una pregunta,
 
 - Solo datos ficticios en textos, capturas y video: Distribuidora Andina, Rosa (jefa de operaciones), Celia, Bodega Sur. Nunca un chat real, nombres reales, claves de API, el editor de Lovable, códigos promocionales ni el repo `32-second-brain`.
 - Se puede enlazar el repo de la app, público desde el 29 nov: github.com/Trysac/bolete-operations-agent
-- `[demo]` y `[video]` quedan vacíos hasta que Miguel publique la app y el video. Si el post sale antes, se publica sin esa línea y el link va después en un comentario.
+- Demo publicada: https://bolete-operations-agent.lovable.app (verificada el 29 nov). `[video]` queda vacío hasta que esté el video. Si el post sale antes, se publica sin esa parte y el link va después en un comentario.
 - Español simple, sin signos de exclamación, sin guiones largos.
 - LinkedIn corta después de unas 3 líneas: el gancho va primero.
 - La etiqueta de 30X y la de Makers se ponen desde el editor, eligiendo la página oficial en el desplegable, para que enlacen y no queden como texto.
@@ -65,7 +65,11 @@ Verificados contra el código y los datos de ejemplo de la app el 29 nov 2026.
 - Lee planillas en formatos reales de Perú: "1.200" con punto de miles, "40 cajas" pegado al número, encabezados como Cód., Saldo, F. entrega.
 - Una demo guiada de 1 minuto recorre las pantallas con datos de ejemplo, sin subir nada.
 
-No usar todavía (sin verificar en la versión publicada): "funciona sin internet" e "instalable en el celular".
+- Demo pública: https://bolete-operations-agent.lovable.app. "Usar datos de ejemplo" y "Ver demo de 1 minuto" no suben nada.
+- En la versión publicada, con archivos subidos, la revisión tardó 6,0 segundos y costó unos US$ 0,003.
+- Se puede instalar en el celular como app (Chrome no marca ningún problema). Verificado en computadora, no en un teléfono real.
+
+Usar con cuidado: "funciona sin internet" solo es cierto para las pantallas que ya se abrieron una vez con internet. Mejor no usarlo en los posts.
 
 ## 6. Los posts
 
@@ -126,7 +130,7 @@ Visual: captura de la carpeta exportada (Meta/Facts, Meta/Exceptions, CRM) junto
 > - La memoria se exporta y es de la empresa.
 >
 > Código: github.com/Trysac/bolete-operations-agent
-> Demo: [demo] · Video: [video]
+> Demo: bolete-operations-agent.lovable.app · Video: [video]
 >
 > Gracias a quienes comentaron los posts anteriores. ¿Qué le agregarían?
 
