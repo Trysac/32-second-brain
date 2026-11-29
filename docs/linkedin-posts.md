@@ -1,5 +1,7 @@
 # LinkedIn posts: Construye en Público (#Hackathon30X)
 
+Superseded for publishing by `docs/build-in-public-handoff.md` (2026-11-29), which fixes post 4 (12 in stock, no offline claim). Kept as the working draft.
+
 For Miguel's LinkedIn writer. Claude drafts; the writer edits and publishes. Supersedes the drafts in `docs/build-in-public.md` (written before v2 to v6 existed).
 
 ## Rules for every post (hackathon brief §4)
