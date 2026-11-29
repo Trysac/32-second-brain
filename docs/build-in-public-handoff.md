@@ -50,6 +50,8 @@ Horas de Lima. La entrega ya está hecha (04:37), así que el post 4 ya no esper
 | 3 | La memoria es de la empresa | Lun 30, 18:00 | carpeta exportada y una nota abierta |
 | 5 | Lecciones | Mar 1 dic, 12:00 | tarjeta de texto |
 
+Estado al 29 nov (confirmado por el equipo de LinkedIn): los 6 posts están programados a estas horas, sin cambios. 30X y Makers Fellowship son menciones reales (páginas elegidas en el desplegable) al inicio de cada post, y #Hackathon30X está en los 6. Cuando sale cada post, Miguel recibe un recordatorio con el link y el texto para el grupo, y él lo envía. Puede mandar los links en tandas; la última, el martes 1 dic después del post 5.
+
 Si algún post sale tarde, se corre el siguiente; no se juntan dos en menos de 2 horas. El post 5 sale el martes a más tardar a las 18:00, para que el link llegue al grupo ese mismo día.
 
 Opcional: el mismo contenido en X como hilo corto. Cada link de X también se manda al grupo.
@@ -156,9 +158,9 @@ Visual: el video del pitch.
 > 2. Menos es más: 3 hallazgos con plata en riesgo valen más que un tablero lleno.
 > 3. El modelo no tiene que hacer todo. Las reglas simples encuentran sobreventa y entregas vencidas; el modelo solo clasifica lo ambiguo.
 >
-> Lo próximo para Bolete: [una línea de Miguel].
->
 > ¿Cuál de las tres les sirve para su propio proyecto?
+
+Programado sin la línea "Lo próximo para Bolete", porque faltaba la frase de Miguel. Si Miguel la pasa antes del mar 1 dic a las 12:00, el equipo edita el post programado y la agrega antes de la pregunta final.
 
 Visual: una tarjeta de texto con las 3 lecciones, o una foto del lugar de trabajo sin pantallas con datos privados.
 
