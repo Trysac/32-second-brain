@@ -55,6 +55,7 @@ Mini retos, https://hackathon.30x.com/retos, read 2026-11-29 afternoon:
 - Before/after prepared 2026-11-29: image of the X-ray at commit 9c2304d (28 Nov 12:12 Lima, last Lovable prototype before real detection) beside the published demo; post 7 in docs/build-in-public-handoff.md. Plan sent to the LinkedIn team: post 6 moves to Sun 29 15:00 and post 7 goes out Sun 29 20:00 or later, so the AI tool, technical error and before/after retos can all be claimed that day. Prompt reto (10) sent 2026-11-29 on Miguel's yes: link to src/engine/contradiction-v2.md in the public app repo; note says rule 1 (classify only received pairs, cite exact messageId and rowNo) keeps the quotes coming from the files.
 - Post 6 out 2026-11-29 15:00 (urn:li:activity:7532896172034867200). Sent the same day, both "En revisión": AI tool never used (Sol) and technical error (the real sheet with "Saldo", "1.200" and "40 cajas"; note points to the paragraph "Lo que no funcionó al principio"). Left: before/after with the post 7 link after 20:00.
 - Post 4 (Entregado) out 2026-11-29 18:00 (urn:li:activity:7532941470069100544). Logged only; it claims no reto.
+- Post 7 (Antes y después) out 2026-11-29 20:00 (urn:li:activity:7532971672958861312). Before/after reto sent the same day, "En revisión". All 12 planned retos now claimed.
 - Not eligible: the +30 streak (Fri, Sat and Sun); hub-only tasks.
 
 ## 3. "Comienza con tu segundo cerebro" — Mycelium challenge (no code)
