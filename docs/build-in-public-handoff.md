@@ -209,6 +209,6 @@ Visual: `bolete-antes-despues.png` (1280 × 720), la radiografía del commit 9c2
 |---|---|---|---|---|
 | 1 | LinkedIn | https://lnkd.in/p/exWvRRWM | 29 nov, programado 08:00 | 29 nov, enviado (confirmado por Miguel; hora sin registrar) |
 | 2 | LinkedIn | https://lnkd.in/p/ei6Sa6-m | 29 nov, programado 11:00 | 29 nov, enviado (confirmado por Miguel; hora sin registrar) |
-| 6 | LinkedIn | https://www.linkedin.com/feed/update/urn:li:activity:7532896172034867200/ | 29 nov, programado 15:00 | sin registrar |
-| 4 | LinkedIn | https://www.linkedin.com/feed/update/urn:li:activity:7532941470069100544/ | 29 nov, programado 18:00 | sin registrar |
-| 7 | LinkedIn | https://www.linkedin.com/feed/update/urn:li:activity:7532971672958861312/ | 29 nov, programado 20:00 | sin registrar |
+| 6 | LinkedIn | https://www.linkedin.com/feed/update/urn:li:activity:7532896172034867200/ | 29 nov, programado 15:00 | 29 nov, enviado (confirmado por Miguel; hora sin registrar) |
+| 4 | LinkedIn | https://www.linkedin.com/feed/update/urn:li:activity:7532941470069100544/ | 29 nov, programado 18:00 | 29 nov, enviado (confirmado por Miguel; hora sin registrar) |
+| 7 | LinkedIn | https://www.linkedin.com/feed/update/urn:li:activity:7532971672958861312/ | 29 nov, programado 20:00 | 29 nov, enviado (confirmado por Miguel; hora sin registrar) |
