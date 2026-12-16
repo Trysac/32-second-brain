@@ -1,4 +1,15 @@
 # STATE (2026-11-29)
+
+## Estado: CERRADO EN CÓDIGO (2026-12-16)
+
+## Falta (Miguel)
+- [ ] Repo PÚBLICO — no se cambió la visibilidad; decidir si debe seguir público (decisión 2026-12-01: se queda público) y revisar la LICENSE añadida (todos los derechos reservados, igual que Aulora) — `gh repo edit Trysac/32-second-brain --visibility private --accept-visibility-change-consequences` solo si se decide lo contrario — la visibilidad es decisión de Miguel
+- [ ] Verificar manualmente lo diferido en la app — descargas, guardado de alias, relectura de Sheets, micrófono y share target en teléfono real — ver STATE.md — pruebas con dispositivos y cuentas de Miguel (la app vive en `Trysac/bolete-operations-agent`, fuera de este alcance)
+- [ ] Revisión independiente (diff-reviewer) — la lanza el agente padre y guarda `docs/review/independent-review-2026-12-16.md` — un subagente no puede lanzar otros
+- [ ] CI Linux — ejecutar `make ci` en Linux — este PC no tiene WSL con Ubuntu
+- [ ] trivy — instalar y ejecutar `trivy fs .` — no está instalado en este PC
+- [ ] Lista de términos del empleador en el historial — buscar con la lista del `.env` del portafolio (no se lee) — solo Miguel la tiene (aquí solo se comprobó `utp` y emails distintos de Miguel)
+
 - CLOSED 2026-11-29 night (Miguel): build in public and 30X mini retos are done. 12 retos "En revisión" on /retos; posts 1, 2, 6, 4 and 7 published and sent to the group (log in `docs/build-in-public-handoff.md` section 7, claims in `docs/hackathon-brief.md`). Posts 3 (Mon 30, 18:00) and 5 (Tue 1 Dec, 12:00) stay scheduled with the LinkedIn team. Next: Demo Day 30 Nov and 1 Dec; winners 2 Dec.
 - Submitted 2026-11-29 about 04:37 on HackRadar (/team/project), team Trysac, status "Listo para evaluar": name, challenge "Comienza con tu segundo cerebro", description from `docs/submission.md` (4975/5000 chars, checked on the page), repo, demo and pitch URLs (all three returned HTTP 200). Replaceable until 12:00. LinkedIn handoff updated with section 0 (context) and posting hours.
 - Pitch voiced (2026-11-29): `media/pitch-take2-voiced.mp4`, 179.98 s, not committed; take 2 adds the end card, the live and simulated statement (scene 9) and an outline on "Exportar a Mycelium". Voice-over by Sol Studio (Perú · Femenina · Adulta), 9 clips in `media/vo/`; speech starts checked with silencedetect against the scene starts. Details in `docs/pitch-script.md` Takes. Uploaded 2026-11-29 to YouTube as unlisted: https://youtu.be/JhsaVNqP3ic (filled in post 4 and the app README; also the pitch URL field of the submission).

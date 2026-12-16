@@ -17,6 +17,16 @@ All data is fictional: Distribuidora Andina, Rosa (operations lead), Celia, Bode
 
 Also here: `docs/lovable/` (prompts and sync log with the Lovable project), `docs/build-in-public-handoff.md` (Construye en Público posts and rules for the LinkedIn team; `docs/linkedin-posts.md` is the earlier draft), `docs/v3-backlog.md`.
 
+## How to verify
+
+```sh
+git clone <repo> && cd 32-second-brain
+npm ci
+npm run verify    # typecheck, tests (engine and app) and build
+```
+
+Expected result: typecheck clean, 60 tests passing, build OK. Security notes: `docs/security-notes.md`.
+
 ## Versions
 
 | Version | What it added |
