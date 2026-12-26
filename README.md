@@ -2,7 +2,7 @@
 
 Second-brain repo for **Bolete, the operations agent of Mycelium**. Hackathon entry for 30X × Makers, challenge "Comienza con tu segundo cerebro" (Mycelium), area: Operations.
 
-The app lives in `Trysac/bolete-operations-agent` (local folder `32-bolete-ui`). This repo holds everything that led to it: the brief, the research, the scope, the spec, the decisions and the build log.
+The app lives in [Trysac/bolete-operations-agent](https://github.com/Trysac/bolete-operations-agent). This repo holds everything that led to it: the brief, the research, the scope, the spec, the decisions and the build log.
 
 All data is fictional: Distribuidora Andina, Rosa (operations lead), Celia, Bodega Sur and the other clients.
 
@@ -15,12 +15,12 @@ All data is fictional: Distribuidora Andina, Rosa (operations lead), Celia, Bode
 5. `docs/adr/`: ADR-001 (pure TypeScript engine, Lovable as UI shell), ADR-002 (UI built in code), ADR-003 (V4 design and wording).
 6. `STATE.md`, `CHANGELOG.md`, `feature_list.json`: what is done, how it was checked, and what is not verified yet.
 
-Also here: `docs/lovable/` (prompts and sync log with the Lovable project), `docs/build-in-public-handoff.md` (Construye en Público posts and rules for the LinkedIn team; `docs/linkedin-posts.md` is the earlier draft), `docs/v3-backlog.md`.
+Also here: `docs/lovable/` (prompts and sync log with the Lovable project), `docs/v3-backlog.md`.
 
 ## How to verify
 
 ```sh
-git clone <repo> && cd 32-second-brain
+git clone https://github.com/Trysac/32-second-brain.git && cd 32-second-brain
 npm ci
 npm run verify    # typecheck, tests (engine and app) and build
 ```
@@ -37,6 +37,7 @@ Expected result: typecheck clean, 60 tests passing, build OK. Security notes: `d
 | 0.5 | Guided one-minute demo. |
 | 0.6 | "Exportar a Mycelium": the review as an ai-brain-starter vault of Markdown notes. Live Gemini run checked on the seed (3 items in 5.7 s). |
 | 0.7 | Real sheet formats (Peruvian numbers, Spanish headers, look-alike columns) and sample review history. |
+| 1.0 | Closed 2026-12-14: model port with a keyless demo mode, Node build, end-to-end test. The live model is off on the public demo. |
 
 ## The early prototype in this repo
 

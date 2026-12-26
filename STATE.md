@@ -1,27 +1,19 @@
-# STATE (2026-11-29)
+# STATE
 
-## Estado: CERRADO EN CÓDIGO (2026-12-16)
+Closed on 2026-12-16. Last update: 2026-12-26 (working notes removed, security policy added).
 
-## Falta (Miguel)
-- [ ] Repo PÚBLICO — no se cambió la visibilidad; decidir si debe seguir público (decisión 2026-12-01: se queda público) y revisar la LICENSE añadida (todos los derechos reservados, igual que Aulora) — `gh repo edit Trysac/32-second-brain --visibility private --accept-visibility-change-consequences` solo si se decide lo contrario — la visibilidad es decisión de Miguel
-- [ ] Verificar manualmente lo diferido en la app — descargas, guardado de alias, relectura de Sheets, micrófono y share target en teléfono real — ver STATE.md — pruebas con dispositivos y cuentas de Miguel (la app vive en `Trysac/bolete-operations-agent`, fuera de este alcance)
-- [ ] Revisión independiente (diff-reviewer) — la lanza el agente padre y guarda `docs/review/independent-review-2026-12-16.md` — un subagente no puede lanzar otros
-- [ ] CI Linux — ejecutar `make ci` en Linux — este PC no tiene WSL con Ubuntu
-- [ ] trivy — instalar y ejecutar `trivy fs .` — no está instalado en este PC
-- [ ] Lista de términos del empleador en el historial — buscar con la lista del `.env` del portafolio (no se lee) — solo Miguel la tiene (aquí solo se comprobó `utp` y emails distintos de Miguel)
+This repository keeps the brief, research, spec and decisions behind Bolete, and its first prototype.
+The app is in [Trysac/bolete-operations-agent](https://github.com/Trysac/bolete-operations-agent), which has
+its own `STATE.md`.
 
-- CLOSED 2026-11-29 night (Miguel): build in public and 30X mini retos are done. 12 retos "En revisión" on /retos; posts 1, 2, 6, 4 and 7 published and sent to the group (log in `docs/build-in-public-handoff.md` section 7, claims in `docs/hackathon-brief.md`). Posts 3 (Mon 30, 18:00) and 5 (Tue 1 Dec, 12:00) stay scheduled with the LinkedIn team. Next: Demo Day 30 Nov and 1 Dec; winners 2 Dec.
-- Submitted 2026-11-29 about 04:37 on HackRadar (/team/project), team Trysac, status "Listo para evaluar": name, challenge "Comienza con tu segundo cerebro", description from `docs/submission.md` (4975/5000 chars, checked on the page), repo, demo and pitch URLs (all three returned HTTP 200). Replaceable until 12:00. LinkedIn handoff updated with section 0 (context) and posting hours.
-- Pitch voiced (2026-11-29): `media/pitch-take2-voiced.mp4`, 179.98 s, not committed; take 2 adds the end card, the live and simulated statement (scene 9) and an outline on "Exportar a Mycelium". Voice-over by Sol Studio (Perú · Femenina · Adulta), 9 clips in `media/vo/`; speech starts checked with silencedetect against the scene starts. Details in `docs/pitch-script.md` Takes. Uploaded 2026-11-29 to YouTube as unlisted: https://youtu.be/JhsaVNqP3ic (filled in post 4 and the app README; also the pitch URL field of the submission).
-- Gemini key off the published app (Miguel's decision, 2026-11-29): Miguel removed GEMINI_API_KEY from Lovable Secrets; Claude republished with his go-ahead. Check at 03:48: seed upload on the published URL, server function returns `missing_key`, screen shows "Te muestro datos de ejemplo". The live review runs only locally (`npm run dev`, key in `.env`) for our tests and demos. One extra live check before the republish cost about US$ 0.003.
-- Published: https://bolete-operations-agent.lovable.app (Miguel's go-ahead). Lovable badge hidden (checked in Settings). Live run on the published URL: gemini-3.8-flash, 6.0 s, 3 contradictions, no fallback. 375 px clean on 8 routes; Chrome reports no installability errors; offline works for screens opened once online, not for a screen never opened (runtime cache only). Details in `docs/lovable/log.md` "Published".
-- Dropped by Miguel (2026-11-29): real-phone tests (share target, install, offline). Mic assumed to work, not verified. LinkedIn handoff: `docs/build-in-public-handoff.md`.
-- V7 closed in the app repo (`main` a141df7): T42 real sheet formats (R45) and T43 sample history (R46), RED b28d40e then GREEN f2268bb; look-alike columns RED 69ca339 then GREEN a141df7. vitest 185/185, tsc clean, eslint 0 errors (6 warnings), build OK; diff-reviewer PASS. Preview: Mycelium zip 9257 B with 12 notes; /historial shows 4 sample reviews.
-- Superseded 2026-11-29 (checked on the published URL). Not verified then: 375 px and offline/PWA on the build (preview needs Lovable login in the built-in browser; the cloudflare-module build does not run under node, no local wrangler). Check on the published URL after Publicar.
-- V6 closed in the app repo (`main` 8f9d589): T40 Mycelium vault export (R43), RED 83e8925 then GREEN. vitest 175/175, tsc clean, eslint 0 errors (6 warnings), build OK; diff-reviewer PASS. Zip checked with Python zipfile, frontmatter with js-yaml. T41 (R44) live run on the preview: gemini-3.8-flash, 5.7 s, 3 items.
-- Pending: Publicar (Miguel) so the published URL gets GEMINI_API_KEY; button not yet clicked on the preview; LinkedIn posts in `docs/linkedin-posts.md` for the writer. Trysac/bolete-operations-agent made public on 2026-11-29 (Miguel's go-ahead). Construye en Público: plan and send order in `docs/linkedin-posts.md`; nothing posted or sent yet.
-- V5 closed in the app repo (`main` 6c1549e): T39 guided one-minute demo tour (R42). vitest 167/167, tsc clean, eslint 0 errors (6 warnings), build OK; diff-reviewer PASS; walked on the preview at desktop and 375 px.
-- V4 closed in the app repo (`main`, T26-T38 + fix 523a95c). Spec v4 R29-R41, ADR-003.
-- Checks: vitest 162/162, tsc clean, eslint 0 errors (6 warnings), build OK. diff-reviewer PASS on 3f81cf8..HEAD; its Medium (late SW registration) fixed in 523a95c.
-- Pending: verify V4 on the Lovable preview; deferred manual checks (downloads, alias save, Sheets re-read, mic); real-phone share target (Miguel); hide the Lovable badge and publish (both done 2026-11-29).
-- No live Gemini spend in V4; `eval:record` not run.
+| Block | Content | Status |
+|---|---|---|
+| V1-V3 | Engine, import formats, first screens (`SPEC.md` R1-R28) | done |
+| V4 | Design and wording, ADR-003 (R29-R41) | done |
+| V5 | One-minute guided demo (R42) | done |
+| V6 | Export as a Mycelium vault and a live run (R43, R44) | done |
+| V7 | Real sheet formats and sample history (R45, R46) | done |
+
+Submitted to the 30X x Makers hackathon on 2026-11-29.
+
+Not verified: downloads, alias saving, re-reading Google Sheets, microphone and share target on a real phone.

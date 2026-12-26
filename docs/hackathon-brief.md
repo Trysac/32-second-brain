@@ -22,7 +22,6 @@ Research date: 2026-11-27 (kickoff day). Sources are listed at the end; every fa
 | After winning | Winners are evaluated to implement their project with the companies | [S1] |
 | Sponsor | Belo (hero sponsor) | [S1] |
 | Partners | Makers, Lovable, Next, Utel, Municipalidad de Santiago de Surco, Nxtep, Opportuni, Asilo Digital, JaveBlockchain, Cluster, Escuela de Computación UCV, Ciudadela Digital | [S1] |
-| Contact | hackathones@30x.com | [S1] |
 
 ## 2. Facts from HackRadar (participant app, read 2026-11-27) [S4]
 
@@ -35,28 +34,6 @@ Research date: 2026-11-27 (kickoff day). Sources are listed at the end; every fa
 | Mentors | Listed under `/mentors` with "Agendar sesión" (e.g. a Lead Software Engineer at EPAM: architecture, AI in business processes) |
 
 Still not published: prize amounts, Demo Day format and length, max team size.
-
-Demo Day check, 2026-11-29 afternoon (Lima), after submissions closed [S1][S4][S5]:
-- HackRadar home: "Entregas cerradas" (deadline shown as Sun 29 Nov, 12:10 p.m.); project "Enviado"; participation certificate ready to download; "Próximas actividades: No hay actividades por ahora."
-- HackRadar `/agenda`: "No hay actividades programadas por ahora." Times are Colombia time and synced with Luma, so a Demo Day slot would show up there.
-- Official site timeline: 30 Nov and 1 Dec "Demo Day frente a empresas", 2 Dec winners. FAQ: the whole event, closing ceremony included, is online; the repo must stay public while projects are reviewed.
-- Mycelium challenge: projects are scored 1 to 5 on the 5 criteria, and the top 10 of each challenge goes to the final. So Demo Day is very likely for finalists only; no page says how finalists are told, the format or the length.
-- Still unknown: whether Bolete is a finalist, the slot, the format and the length. Watch the HackRadar agenda, email and the WhatsApp groups; the contact is hackathones@30x.com.
-
-Mini retos, https://hackathon.30x.com/retos, read 2026-11-29 afternoon:
-- Points for small tasks "durante el hackathon"; evidence is a link or a photo, reviewed by 30X and Makers. Only prize named: merch for the top scorers in the hubs. No deadline and no prize for remote players on the page.
-- Login: the email and the document number used at sign-up. Miguel only (a document number is never typed by an agent).
-- Bolete already has evidence for: LinkedIn post on the chosen challenge tagging 30X, 20 (post 1); sponsor or ally tool integrated, 30 (Sol voice, Lovable, Gemini: repo, video, post 6); landing with name and logo, 20 (demo URL); a technical error and how it was solved, 20 (post 6, from Mon 30 08:30); a real fact with a source, 10 (docs/research/01-ops-pain-extraction.md, for example OSIPTEL Erestel 2025: 98.6% of IM users 12+ in Peru use WhatsApp).
-- Needs Miguel: demo working on the phone, 20 (Miguel took 11 screenshots on his Android phone on 2026-11-29 at 12:39-12:40: onboarding steps 3 and 4, the X-ray with the URL bar showing lovable.app, the 3 contradiction cards, overdue orders and "Llévalo contigo"; best one to attach: the X-ray with the URL bar; avoid the one with a notification banner over it); an AI tool never used before, 20 (Miguel confirmed 2026-11-29 that Sol was new to him; evidence: post 6, which tells how the Sol voice went).
-- Audit 2026-11-29 evening: evidence ready for all 7, 140 points. Posts 1 and 2 checked live: texts as agreed, 30X and Makers Fellowship are real company mentions. Post 6 keeps the Sol sentence inside the existing Sol paragraph (fine). Source for the real fact: OSIPTEL ERESTEL 2025 PDF, https://consumidor.gob.pe/wp-content/uploads/2026/06/Encuesta-Residencial-de-Servicios-de-Telecomunicaciones-%E2%80%93-ERESTEL-2025.pdf, chart "Comunicación instantánea digital, 2025 (2 de 2)": WhatsApp 98.6% of IM users; it goes in post 6's first comment. Still open: post 6 and its comment go out Mon 30 08:30 (audit after); the claims on /retos are Miguel only. The phone reto needs no post: Miguel attaches the X-ray screenshot as the photo when claiming.
-- Claimed 2026-11-29 night on /retos (Miguel signed in; Claude filled and sent on his go-ahead), all 4 "En revisión": LinkedIn post (post 1 full URL), sponsor tool (repo link; note names Lovable, the Mycelium export and the Sol voice in the pitch), landing (demo URL), real fact (OSIPTEL PDF link). Phone demo sent the same night: Miguel's Android screenshot of the X-ray with the lovable.app URL bar, demo link in the field. Team board sent 2026-11-29 (image: Miguel decides and approves; Claude Code, Lovable, Sol and Gemini Flash are tools). Left: AI tool never used and technical error (post 6 link, from Mon 30 08:30).
-- First commit sent 2026-11-29: this repo was made public that day (Miguel's decision, after a history audit for keys, promo codes and personal data found none); its first commit 7d1a2e2 is Fri 27 Nov 21:20 Lima. The app repo's 26 Nov commit is Lovable's empty template, so it is not the evidence.
-- "Estoy participando" sent 2026-11-29: Miguel's LinkedIn post "Ya estoy inscrito en el 30X Hackathon…" (about 23 Nov, urn:li:activity:7530616886925926400). Its image is the official 30X poster, not one he made; the reto says "Crea tu imagen", so the staff may judge it.
-- Before/after prepared 2026-11-29: image of the X-ray at commit 9c2304d (28 Nov 12:12 Lima, last Lovable prototype before real detection) beside the published demo; post 7 in docs/build-in-public-handoff.md. Plan sent to the LinkedIn team: post 6 moves to Sun 29 15:00 and post 7 goes out Sun 29 20:00 or later, so the AI tool, technical error and before/after retos can all be claimed that day. Prompt reto (10) sent 2026-11-29 on Miguel's yes: link to src/engine/contradiction-v2.md in the public app repo; note says rule 1 (classify only received pairs, cite exact messageId and rowNo) keeps the quotes coming from the files.
-- Post 6 out 2026-11-29 15:00 (urn:li:activity:7532896172034867200). Sent the same day, both "En revisión": AI tool never used (Sol) and technical error (the real sheet with "Saldo", "1.200" and "40 cajas"; note points to the paragraph "Lo que no funcionó al principio"). Left: before/after with the post 7 link after 20:00.
-- Post 4 (Entregado) out 2026-11-29 18:00 (urn:li:activity:7532941470069100544). Logged only; it claims no reto.
-- Post 7 (Antes y después) out 2026-11-29 20:00 (urn:li:activity:7532971672958861312). Before/after reto sent the same day, "En revisión". All 12 planned retos now claimed.
-- Not eligible: the +30 streak (Fri, Sat and Sun); hub-only tasks.
 
 ## 3. "Comienza con tu segundo cerebro" — Mycelium challenge (no code)
 
@@ -99,8 +76,6 @@ Stacks on top of any challenge; no form. Post on LinkedIn, X, Instagram or TikTo
 | Google Cloud "up to USD 300" | HackRadar links to a YouTube tutorial on the **standard new-customer Free Trial** (USD 300, 91 days). This is not a hackathon coupon. You qualify only if you were **never a paying Google Cloud, Maps Platform or Firebase customer** and **never signed up for the trial before**. So it is not additional to a trial an account already has or had. | [S4], [S8] |
 | Lovable Pro 1 | Participant code (same for every registered participant; see HackRadar `/recursos`) for Pro 1 (100 credits, monthly). HackRadar does not publish the amount. **Miguel confirmed on 2026-11-27** that it covers the full Pro plan (USD 25, 100 credits) at no cost. | [S4] |
 | Sol AI Plus | Participant coupon (same for every registered participant; see HackRadar `/recursos`): 100% off the first month; one per account; redeem by 28 Feb 2027 at https://buildsol.ai/billing (link from HackRadar `/recursos`). The Plus list price was not found. | [S4], [S9] |
-
-**Activated (2026-11-27, by Miguel).** Lovable Pro is active with 100 credits. Sol AI Plus is active with 1,010,000 credits.
 
 **Tool rule.** Lovable Pro and Sol AI Plus are the only paid tools the hackathon gives us. Everything else uses free tiers.
 
